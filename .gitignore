@@ -1,0 +1,17 @@
+# Arquivos gerados na compilacao
+build/
+*.exe
+*.o
+*.obj
+
+# Configuracoes locais das IDEs (tem caminhos do computador de quem usa)
+.qtcreator/
+CMakeLists.txt.user*
+.vscode/
+
+# A Raylib e usada pela versao estatica (libraylib.a); a DLL nao e necessaria
+raylib/lib/raylib.dll
+raylib/lib/libraylibdll.a
+
+# Arquivo temporario do gerador do relatorio
+docs/relatorio/_temporario.html

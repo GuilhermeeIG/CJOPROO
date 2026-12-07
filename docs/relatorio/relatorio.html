@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Projeto Final - Qt Creator</title>
+<style>
+  /* =====================================================
+     Formatação ABNT (NBR 14724): A4, margens 3 cm (sup./esq.)
+     e 2 cm (inf./dir.), Times New Roman 12, espaçamento 1,5,
+     número da página no canto superior direito a partir da
+     Introdução. A capa não é contada; a folha de rosto é a 1.
+     ===================================================== */
+  @page {
+    size: A4;
+    margin: 3cm 2cm 2cm 3cm;
+    @top-right {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      vertical-align: top;
+      padding-top: 1.6cm;
+    }
+  }
+  @page capa { counter-increment: page 0; @top-right { content: none; } }
+  @page pretextual { @top-right { content: none; } }
+
+  html { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; }
+  body { margin: 0; }
+
+  .capa { page: capa; }
+  .pre { page: pretextual; break-before: page; }
+
+  p { margin: 0; text-align: justify; text-indent: 1.25cm; line-height: 1.5; }
+  p.sem-recuo { text-indent: 0; }
+
+  /* Títulos */
+  .titulo-pre { text-align: center; font-weight: bold; text-transform: uppercase; margin: 0 0 18pt; }
+  h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 0 0 18pt; break-before: page; break-after: avoid; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 18pt 0 18pt; break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: normal; font-style: italic; margin: 18pt 0 18pt; break-after: avoid; }
+
+  /* Alíneas */
+  ol.alineas { list-style: none; margin: 0; padding-left: 1.25cm; line-height: 1.5; text-align: justify; }
+  ol.alineas li { margin: 0; }
+
+  /* Capa e folha de rosto */
+  .pagina-cheia { height: 24.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; font-weight: bold; text-transform: uppercase; line-height: 1.5; }
+  .pagina-cheia p { text-align: center; text-indent: 0; }
+  .titulo-trabalho { text-transform: none; }
+  .titulo-trabalho .principal { text-transform: uppercase; }
+  .natureza { width: 8cm; margin-left: 8cm; text-align: justify; font-weight: normal; text-transform: none; font-size: 11pt; line-height: 1.0; }
+  .natureza p { text-align: justify; text-indent: 0; line-height: 1.15; }
+  .rosto-nome p, .rosto-local p { font-weight: bold; }
+  .prontuario { font-weight: normal; text-transform: none; }
+
+  /* Resumo */
+  .resumo p { text-indent: 0; }
+  .palavras { margin-top: 18pt; }
+
+  /* Listas e sumário */
+  .lista { line-height: 1.5; }
+  .item { display: flex; align-items: baseline; }
+  .item .rotulo-item { flex: none; max-width: 14.5cm; }
+  .item .pontos { flex: 1; border-bottom: 1px dotted #000; margin: 0 4px; transform: translateY(-4px); }
+  .item .pg { flex: none; }
+  .sum-1 { font-weight: bold; text-transform: uppercase; }
+  .sum-2 { font-weight: bold; }
+  .sum-3 { font-style: italic; }
+  .item .indic { display: inline-block; width: 1.4cm; }
+
+  /* Figuras, quadros e códigos */
+  .figura { break-inside: avoid; text-align: center; margin: 12pt 0 12pt; }
+  .legenda { font-size: 10pt; line-height: 1.15; text-align: center; text-indent: 0; margin: 0 0 6pt; }
+  .fonte { font-size: 10pt; line-height: 1.15; text-align: center; text-indent: 0; margin: 6pt 0 0; }
+  .figura img { width: 14cm; border: 1px solid #000; }
+  .figura svg { width: 15cm; height: auto; }
+
+  table.quadro { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.2; }
+  table.quadro th, table.quadro td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
+  table.quadro th { font-weight: bold; text-align: center; }
+  table.quadro code { font-family: "Courier New", monospace; font-size: 9pt; }
+
+  pre.codigo { font-family: "Courier New", monospace; font-size: 9pt; line-height: 1.15; text-align: left; border: 1px solid #000; padding: 8px 10px; margin: 0; white-space: pre; }
+
+  code { font-family: "Courier New", monospace; font-size: 11pt; }
+
+  /* Referências: espaço simples, alinhadas à esquerda, separadas por uma linha */
+  .referencias p { text-align: left; text-indent: 0; line-height: 1.0; margin: 0 0 12pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================== CAPA ======================== -->
+<section class="capa">
+  <div class="pagina-cheia">
+    <div>
+      <p>Instituto Federal de Educação, Ciência e Tecnologia de São Paulo</p>
+      <p>Câmpus Campos do Jordão</p>
+      <p>Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas</p>
+    </div>
+    <div>
+      <p>Luiz Guilherme dos Santos</p>
+    </div>
+    <div class="titulo-trabalho">
+      <p><span class="principal">Duelo de Cartas</span>: jogo de cartas por turnos desenvolvido em C++ com o Qt Creator</p>
+    </div>
+    <div>
+      <p>Campos do Jordão</p>
+      <p>2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================== FOLHA DE ROSTO ==================== -->
+<section class="pre">
+  <div class="pagina-cheia">
+    <div class="rosto-nome">
+      <p>Luiz Guilherme dos Santos</p>
+      <p class="prontuario">Prontuário: CJ302492X</p>
+    </div>
+    <div class="titulo-trabalho">
+      <p><span class="principal">Duelo de Cartas</span>: jogo de cartas por turnos desenvolvido em C++ com o Qt Creator</p>
+    </div>
+    <div class="natureza">
+      <p>Relatório técnico apresentado à disciplina de Programação Orientada a Objetos do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do Instituto Federal de Educação, Ciência e Tecnologia de São Paulo – Câmpus Campos do Jordão, como requisito parcial para aprovação na disciplina.</p>
+      <p style="margin-top: 12pt;">Professor: Prof. Paulo</p>
+    </div>
+    <div class="rosto-local">
+      <p>Campos do Jordão</p>
+      <p>2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESUMO ======================== -->
+<section class="pre resumo">
+  <p class="titulo-pre">Resumo</p>
+  <p>Este relatório descreve as etapas de desenvolvimento do Duelo de Cartas, um jogo de cartas por turnos com interface gráfica, implementado na linguagem C++ (padrão C++17) no ambiente de desenvolvimento Qt Creator, com o auxílio da biblioteca gráfica Raylib. O objetivo do trabalho foi aplicar, em um sistema completo e funcional, os quatro pilares da Programação Orientada a Objetos: abstração, encapsulamento, herança e polimorfismo. No jogo, o usuário controla um aluno que enfrenta quatro chefes em sequência utilizando cartas inspiradas nos professores do curso, gastando a cada jogada uma energia chamada café. A metodologia adotada foi incremental: o sistema partiu de um protótipo com quatro cartas e evoluiu, em ciclos curtos de implementação e teste, para um baralho com dezessete cartas, quatro inimigos com comportamentos distintos, itens passivos chamados relíquias, efeitos visuais e sonoros gerados inteiramente por código e um modo de visualização chamado Raio-X da POO, que mostra em tempo de execução a classe real de cada objeto e as chamadas de métodos virtuais. Como resultado, obteve-se um executável estável, compilado sem avisos, organizado em doze arquivos de código-fonte com hierarquias de classes de até três níveis, classes abstratas, métodos virtuais puros e gerenciamento automático de memória por ponteiros inteligentes. Conclui-se que o desenvolvimento de um jogo é uma forma eficaz de praticar e demonstrar os conceitos da orientação a objetos, pois cada conceito passa a ter um efeito visível na tela.</p>
+  <p class="palavras"><b>Palavras-chave:</b> Programação orientada a objetos. C++. Qt Creator. Jogos digitais. Raylib.</p>
+</section>
+
+<!-- ================== LISTA DE FIGURAS =================== -->
+<section class="pre">
+  <p class="titulo-pre">Lista de figuras</p>
+  <div class="lista">
+    <div class="item"><span class="rotulo-item">Figura 1 – Projeto aberto no Qt Creator</span><span class="pontos"></span><span class="pg">@@Figura 1 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 2 – Hierarquia de classes das cartas</span><span class="pontos"></span><span class="pg">@@Figura 2 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 3 – Hierarquias dos chefes e das relíquias</span><span class="pontos"></span><span class="pg">@@Figura 3 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 4 – Tela inicial do jogo</span><span class="pontos"></span><span class="pg">@@Figura 4 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 5 – Tela “Como jogar”</span><span class="pontos"></span><span class="pg">@@Figura 5 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 6 – Apresentação do primeiro chefe</span><span class="pontos"></span><span class="pg">@@Figura 6 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 7 – Tela de luta</span><span class="pontos"></span><span class="pg">@@Figura 7 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 8 – Efeitos visuais de uma carta jogada</span><span class="pontos"></span><span class="pg">@@Figura 8 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 9 – Modo Raio-X da POO</span><span class="pontos"></span><span class="pg">@@Figura 9 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 10 – Tela de recompensa</span><span class="pontos"></span><span class="pg">@@Figura 10 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 11 – Segunda fase do chefe final</span><span class="pontos"></span><span class="pg">@@Figura 11 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Figura 12 – Tela de vitória</span><span class="pontos"></span><span class="pg">@@Figura 12 –@@</span></div>
+  </div>
+</section>
+
+<!-- ================== LISTA DE QUADROS =================== -->
+<section class="pre">
+  <p class="titulo-pre">Lista de quadros</p>
+  <div class="lista">
+    <div class="item"><span class="rotulo-item">Quadro 1 – Ferramentas utilizadas no desenvolvimento</span><span class="pontos"></span><span class="pg">@@Quadro 1 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Quadro 2 – Organização dos arquivos do projeto</span><span class="pontos"></span><span class="pg">@@Quadro 2 –@@</span></div>
+    <div class="item"><span class="rotulo-item">Quadro 3 – Os pilares da orientação a objetos no jogo</span><span class="pontos"></span><span class="pg">@@Quadro 3 –@@</span></div>
+  </div>
+</section>
+
+<!-- ======================= SUMÁRIO ======================= -->
+<section class="pre">
+  <p class="titulo-pre">Sumário</p>
+  <div class="lista">
+    <div class="item sum-1"><span class="rotulo-item"><span class="indic">1</span>Introdução</span><span class="pontos"></span><span class="pg">@@1 INTRODUÇÃO@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">1.1</span>Objetivos</span><span class="pontos"></span><span class="pg">@@1.1 Objetivos@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">1.1.1</span>Objetivo geral</span><span class="pontos"></span><span class="pg">@@1.1.1 Objetivo geral@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">1.1.2</span>Objetivos específicos</span><span class="pontos"></span><span class="pg">@@1.1.2 Objetivos específicos@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">1.2</span>Justificativa</span><span class="pontos"></span><span class="pg">@@1.2 Justificativa@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">1.3</span>Aspectos metodológicos</span><span class="pontos"></span><span class="pg">@@1.3 Aspectos metodológicos@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">1.4</span>Aporte teórico</span><span class="pontos"></span><span class="pg">@@1.4 Aporte teórico@@</span></div>
+    <div class="item sum-1"><span class="rotulo-item"><span class="indic">2</span>Metodologia</span><span class="pontos"></span><span class="pg">@@2 METODOLOGIA@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">2.1</span>Considerações iniciais</span><span class="pontos"></span><span class="pg">@@2.1 Considerações iniciais@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">2.2</span>Ferramentas utilizadas</span><span class="pontos"></span><span class="pg">@@2.2 Ferramentas utilizadas@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">2.3</span>Descrição do projeto</span><span class="pontos"></span><span class="pg">@@2.3 Descrição do projeto@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">2.3.1</span>Regras do jogo</span><span class="pontos"></span><span class="pg">@@2.3.1 Regras do jogo@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">2.3.2</span>Organização do código</span><span class="pontos"></span><span class="pg">@@2.3.2 Organização do código@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">2.3.3</span>Aplicação dos pilares da orientação a objetos</span><span class="pontos"></span><span class="pg">@@2.3.3 Aplicação dos pilares@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">2.3.4</span>Interface gráfica, efeitos e sons</span><span class="pontos"></span><span class="pg">@@2.3.4 Interface gráfica@@</span></div>
+    <div class="item sum-3"><span class="rotulo-item"><span class="indic">2.3.5</span>Etapas do desenvolvimento e testes</span><span class="pontos"></span><span class="pg">@@2.3.5 Etapas do desenvolvimento@@</span></div>
+    <div class="item sum-1"><span class="rotulo-item"><span class="indic">3</span>Resultados obtidos</span><span class="pontos"></span><span class="pg">@@3 RESULTADOS OBTIDOS@@</span></div>
+    <div class="item sum-1"><span class="rotulo-item"><span class="indic">4</span>Conclusão</span><span class="pontos"></span><span class="pg">@@4 CONCLUSÃO@@</span></div>
+    <div class="item sum-2"><span class="rotulo-item"><span class="indic">4.1</span>Sugestões de melhorias</span><span class="pontos"></span><span class="pg">@@4.1 Sugestões de melhorias@@</span></div>
+    <div class="item sum-1"><span class="rotulo-item"><span class="indic"></span>Referências</span><span class="pontos"></span><span class="pg">@@REFERÊNCIAS@@</span></div>
+  </div>
+</section>
+
+<!-- ===================== 1 INTRODUÇÃO ==================== -->
+<h1>1 Introdução</h1>
+
+<p>A Programação Orientada a Objetos (POO) organiza um programa como um conjunto de objetos que combinam dados e comportamentos, e que se comunicam por meio de mensagens. Segundo Deitel e Deitel (2006), esse paradigma aproxima o código dos elementos do problema real, favorecendo a reutilização, a manutenção e a extensão do software. A linguagem C++, criada por Bjarne Stroustrup, oferece suporte direto a esse paradigma por meio de classes, herança, funções virtuais e controle de acesso aos membros, sem abrir mão do desempenho (STROUSTRUP, 2012).</p>
+
+<p>Este relatório apresenta o desenvolvimento do <b>Duelo de Cartas</b>, um jogo de cartas por turnos com interface gráfica, criado em C++ no ambiente de desenvolvimento Qt Creator. No jogo, o usuário controla um aluno que, com a ajuda de cartas inspiradas nos professores do curso, enfrenta quatro chefes em sequência: o Bug de Compilação, a Falha de Segmentação, o Vazamento de Memória e a Prova Final. Cada carta, chefe e item do jogo é um objeto, o que torna o projeto um ambiente natural para aplicar e demonstrar os conceitos da orientação a objetos.</p>
+
+<h2>1.1 Objetivos</h2>
+
+<p>Os objetivos do trabalho estão divididos em objetivo geral e objetivos específicos, apresentados a seguir.</p>
+
+<h3>1.1.1 Objetivo geral</h3>
+
+<p>Desenvolver um sistema orientado a objetos com interface gráfica, na linguagem C++ e utilizando o Qt Creator, na forma de um jogo de cartas por turnos que aplique de maneira clara os quatro pilares da POO.</p>
+
+<h3>1.1.2 Objetivos específicos</h3>
+
+<p>Para alcançar o objetivo geral, foram definidos os seguintes objetivos específicos:</p>
+<ol class="alineas">
+  <li>a) modelar as cartas, os jogadores, os chefes e as relíquias como classes, usando classes abstratas e métodos virtuais puros;</li>
+  <li>b) aplicar herança em mais de um nível e polimorfismo por meio de coleções de ponteiros para a classe base;</li>
+  <li>c) proteger o estado do jogador por encapsulamento, permitindo alterações apenas por métodos que validam as regras;</li>
+  <li>d) construir uma interface gráfica 2D completa, com telas de título, instruções, luta, recompensa, vitória e derrota;</li>
+  <li>e) gerenciar a memória com ponteiros inteligentes, evitando vazamentos;</li>
+  <li>f) manter o código formatado, comentado e versionado em um repositório público no GitHub.</li>
+</ol>
+
+<h2>1.2 Justificativa</h2>
+
+<p>Os conceitos de abstração, herança e polimorfismo costumam ser apresentados com exemplos pequenos e pouco visuais, o que dificulta perceber a sua utilidade prática. Um jogo resolve esse problema: quando o jogador clica em uma carta, o programa chama o mesmo método para qualquer carta, mas cada uma produz um efeito diferente na tela. Assim, o polimorfismo deixa de ser uma ideia abstrata e passa a ser algo que se vê funcionando. Além disso, um jogo exige organização do código em módulos, controle de estados e cuidado com a memória, temas centrais da disciplina. A escolha de professores do curso como personagens das cartas também torna o sistema mais próximo da realidade dos alunos.</p>
+
+<h2>1.3 Aspectos metodológicos</h2>
+
+<p>O desenvolvimento seguiu uma abordagem incremental. Partiu-se de um protótipo mínimo, com uma janela, quatro cartas e um único inimigo, e a cada ciclo foram acrescentadas novas funcionalidades, sempre seguidas de compilação com todos os avisos ativados e de testes no próprio jogo. As etapas e as ferramentas utilizadas estão detalhadas no capítulo 2.</p>
+
+<h2>1.4 Aporte teórico</h2>
+
+<p>A POO se apoia em quatro pilares (DEITEL; DEITEL, 2006). A <b>abstração</b> consiste em representar apenas as características essenciais de um conceito; em C++, uma classe com ao menos um método virtual puro é abstrata e não pode ser instanciada, servindo de modelo para as classes derivadas. O <b>encapsulamento</b> esconde os dados internos de um objeto, por meio dos modificadores <code>private</code> e <code>protected</code>, e expõe apenas métodos que garantem que o objeto permaneça em um estado válido. A <b>herança</b> permite criar uma nova classe a partir de outra, reaproveitando atributos e comportamentos. Por fim, o <b>polimorfismo</b> permite tratar objetos de classes diferentes por uma interface comum: ao chamar um método virtual por meio de um ponteiro ou referência para a classe base, a versão executada é decidida em tempo de execução, conforme a classe real do objeto (STROUSTRUP, 2012).</p>
+
+<p>O projeto também utiliza o padrão de projeto <i>Template Method</i> (método-modelo), no qual um método da classe base define os passos fixos de um algoritmo e delega a subclasses apenas os passos variáveis (GAMMA <i>et al.</i>, 2000). Para o gerenciamento de memória, foram usados os ponteiros inteligentes da biblioteca padrão do C++ moderno (<code>std::unique_ptr</code>), que liberam automaticamente o objeto quando o seu dono deixa de existir (ISO, 2017).</p>
+
+<p>Este relatório está organizado da seguinte forma: o capítulo 2 apresenta a metodologia, as ferramentas e a descrição do projeto; o capítulo 3 mostra os resultados obtidos por meio de capturas de tela do sistema; e o capítulo 4 traz as conclusões e as sugestões de melhorias.</p>
+
+<!-- ===================== 2 METODOLOGIA =================== -->
+<h1>2 Metodologia</h1>
+
+<p>Este capítulo apresenta as considerações iniciais sobre o projeto, as ferramentas utilizadas e a descrição do sistema desenvolvido.</p>
+
+<h2>2.1 Considerações iniciais</h2>
+
+<p>O ponto de partida foi um documento de proposta com a ideia do jogo, o elenco inicial de cartas e as diretrizes de arquitetura. Dele vieram as principais decisões do projeto: o jogo é para um único jogador; o código deve ser dividido em arquivos por responsabilidade; a “mão” do jogador deve ser uma coleção polimórfica do tipo <code>std::vector&lt;<wbr>std::unique_ptr&lt;<wbr>Carta&gt;&gt;</code>; e cada carta deve implementar o seu próprio efeito por meio de um método virtual.</p>
+
+<p>Também foi definido que o jogo não carregaria nenhum arquivo externo de imagem ou de som. Todas as figuras são desenhadas por código, a partir de vetores de texto em que cada caractere representa um pixel, e todos os sons são sintetizados em tempo de execução. Essa decisão evita erros de carregamento de arquivos e permite gerar um único executável que funciona em qualquer computador com Windows, sem instalação. A interface gráfica foi construída com a biblioteca Raylib, escolhida por ser simples, leve e adequada a jogos 2D; o Qt Creator foi utilizado como ambiente de desenvolvimento para editar, compilar, executar e depurar o projeto.</p>
+
+<h2>2.2 Ferramentas utilizadas</h2>
+
+<p>O Quadro 1 apresenta as ferramentas empregadas no desenvolvimento e a finalidade de cada uma.</p>
+
+<div class="figura">
+  <p class="legenda">Quadro 1 – Ferramentas utilizadas no desenvolvimento</p>
+  <table class="quadro">
+    <tr><th style="width: 30%;">Ferramenta</th><th style="width: 18%;">Versão</th><th>Finalidade</th></tr>
+    <tr><td>Linguagem C++</td><td>C++17</td><td>Linguagem de programação de todo o sistema.</td></tr>
+    <tr><td>Qt Creator</td><td>20.0.2</td><td>Ambiente de desenvolvimento integrado: edição, compilação, execução e depuração.</td></tr>
+    <tr><td>MinGW-w64 (GCC)</td><td>16.2.0</td><td>Compilador C++ para Windows, com as opções <code>-Wall -Wextra</code>.</td></tr>
+    <tr><td>CMake e Ninja</td><td>CMake 4.4.4</td><td>Descrição e automação da compilação do projeto (arquivo <code>CMakeLists.txt</code>).</td></tr>
+    <tr><td>GDB</td><td>—</td><td>Depurador usado pelo Qt Creator para executar o jogo passo a passo.</td></tr>
+    <tr><td>Raylib</td><td>5.5</td><td>Biblioteca para janela, desenho 2D, teclado, mouse e áudio.</td></tr>
+    <tr><td>Git e GitHub</td><td>Git 2.55</td><td>Controle de versão e publicação do código no repositório CJOPROO.</td></tr>
+    <tr><td>Windows 11</td><td>—</td><td>Sistema operacional de desenvolvimento e de testes.</td></tr>
+  </table>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>No Qt Creator, o projeto foi aberto a partir do arquivo <code>CMakeLists.txt</code> e configurado com um <i>kit</i> que reúne o compilador MinGW, o CMake e o depurador GDB. Com isso, o atalho Ctrl+R compila e executa o jogo, e a tecla F5 o executa com o depurador, permitindo colocar pontos de parada em métodos como <code>aplicarEfeito()</code> e observar o polimorfismo acontecendo. A Figura 1 mostra o projeto aberto no Qt Creator.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 1 – Projeto aberto no Qt Creator</p>
+  <img src="../capturas/10-qt-creator.png" alt="Qt Creator com o projeto DueloDeCartas aberto, mostrando a árvore de arquivos e o código do arquivo Cartas.hpp">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<h2>2.3 Descrição do projeto</h2>
+
+<p>O Duelo de Cartas é um jogo de cartas por turnos para um jogador, em uma janela de 1280 por 720 pixels, com visual em estilo <i>pixel-art</i>. As subseções a seguir descrevem as regras, a organização do código, a aplicação dos pilares da POO, a interface gráfica e as etapas do desenvolvimento.</p>
+
+<h3>2.3.1 Regras do jogo</h3>
+
+<p>O jogador começa com 2000 pontos de vida e um baralho de 24 cartas (duas cópias de cada uma das doze cartas comuns). A cada turno, ele recebe três cafés, que funcionam como energia, e compra cartas até ter cinco na mão. Cada carta custa uma quantidade de café e tem um efeito: causar dano, curar, dar escudo, atordoar o chefe, deixá-lo com “preguiça” (próximo ataque mais fraco), corromper a sua BIOS (dano contínuo) ou comprar mais cartas. Quando termina as suas jogadas, o jogador encerra o turno e o chefe age. Uma caixa na tela chamada “Próxima ação” mostra antecipadamente o que o chefe fará, o que permite planejar a defesa.</p>
+
+<p>Os quatro chefes possuem comportamentos diferentes: o Bug de Compilação fica mais forte a cada turno e coloca cartas inúteis chamadas Aviso no baralho do jogador; a Falha de Segmentação causa muito dano, mas às vezes “trava” e perde a vez; o Vazamento de Memória rouba café do próximo turno; e a Prova Final, chefe final, muda de fase ao chegar à metade da vida e passa a atacar cada vez mais forte. Após vencer um chefe, o jogador recupera vida, ganha uma relíquia (item com efeito passivo) e escolhe uma entre três cartas novas para o baralho, que podem incluir quatro cartas lendárias. Ao todo, o jogo possui dezessete tipos de carta: doze comuns, quatro lendárias e a carta Aviso.</p>
+
+<h3>2.3.2 Organização do código</h3>
+
+<p>O código-fonte tem cerca de 2.900 linhas, todas comentadas em português, distribuídas em doze arquivos com responsabilidades separadas, conforme o Quadro 2.</p>
+
+<div class="figura">
+  <p class="legenda">Quadro 2 – Organização dos arquivos do projeto</p>
+  <table class="quadro">
+    <tr><th style="width: 24%;">Arquivo</th><th>Responsabilidade</th></tr>
+    <tr><td><code>Jogador.hpp</code></td><td>Classe <code>Jogador</code>: vida, escudo, café e efeitos (atordoamento, preguiça, BIOS corrompida), todos privados.</td></tr>
+    <tr><td><code>Carta.hpp</code></td><td>Classe abstrata <code>Carta</code>, com os métodos virtuais puros e o desenho comum a todas as cartas.</td></tr>
+    <tr><td><code>Professores.hpp</code></td><td>Classes intermediárias dos quatro professores (Manzano, Avelino, Josivan e Paulo).</td></tr>
+    <tr><td><code>Cartas.hpp</code></td><td>As dezessete cartas concretas e a função que monta o baralho inicial.</td></tr>
+    <tr><td><code>Inimigos.hpp</code></td><td>Classe abstrata <code>Inimigo</code> e os quatro chefes.</td></tr>
+    <tr><td><code>Reliquias.hpp</code></td><td>Classe abstrata <code>Reliquia</code> e as quatro relíquias.</td></tr>
+    <tr><td><code>Baralho.hpp</code></td><td>Pilhas de compra, mão e descarte, com ponteiros inteligentes.</td></tr>
+    <tr><td><code>Pixel.hpp</code></td><td>Paleta de cores e funções de desenho em <i>pixel-art</i>.</td></tr>
+    <tr><td><code>Efeitos.hpp</code></td><td>Partículas, números que sobem, carta voando e tremor de tela.</td></tr>
+    <tr><td><code>Sons.hpp</code></td><td>Sons de 8 bits sintetizados no próprio código.</td></tr>
+    <tr><td><code>RaioX.hpp</code></td><td>Descoberta do nome da classe real de um objeto em tempo de execução.</td></tr>
+    <tr><td><code>main.cpp</code></td><td>Classe <code>Jogo</code>, com as telas, o controle de turnos e o laço principal.</td></tr>
+  </table>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<h3>2.3.3 Aplicação dos pilares da orientação a objetos</h3>
+
+<p>A <b>abstração</b> aparece na classe <code>Carta</code>, que reúne o que toda carta possui (nome, custo, descrição, cor e posição na tela) e declara os métodos virtuais puros <code>aplicarEfeito()</code> e <code>getIcone()</code>. Como não existe uma “carta qualquer”, a classe é abstrata e não pode ser instanciada. O mesmo acontece com as classes <code>Inimigo</code> e <code>Reliquia</code>.</p>
+
+<p>A <b>herança</b> foi aplicada em níveis. Cada professor é uma classe intermediária derivada de <code>Carta</code>, que define a cor e os pontos de ataque e defesa comuns às suas cartas; cada carta concreta, por sua vez, deriva do seu professor. Da mesma forma, <code>Inimigo</code> deriva de <code>Jogador</code>, herdando vida, escudo e efeitos, e cada chefe deriva de <code>Inimigo</code>. As Figuras 2 e 3 mostram essas hierarquias.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 2 – Hierarquia de classes das cartas</p>
+  <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="11" role="img" aria-label="Diagrama de herança das cartas">
+    <defs>
+      <marker id="seta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+        <path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#000"/>
+      </marker>
+    </defs>
+    <!-- Carta -->
+    <rect x="250" y="10" width="140" height="40" fill="#fff" stroke="#000"/>
+    <text x="320" y="26" text-anchor="middle" font-size="9">«abstrata»</text>
+    <text x="320" y="42" text-anchor="middle" font-style="italic" font-weight="bold" font-size="13">Carta</text>
+    <!-- professores -->
+    <g font-weight="bold">
+      <rect x="5" y="110" width="115" height="30" fill="#fff" stroke="#000"/><text x="62" y="129" text-anchor="middle" font-style="italic">ProfManzano</text>
+      <rect x="132" y="110" width="115" height="30" fill="#fff" stroke="#000"/><text x="189" y="129" text-anchor="middle" font-style="italic">ProfAvelino</text>
+      <rect x="259" y="110" width="115" height="30" fill="#fff" stroke="#000"/><text x="316" y="129" text-anchor="middle" font-style="italic">ProfJosivan</text>
+      <rect x="386" y="110" width="115" height="30" fill="#fff" stroke="#000"/><text x="443" y="129" text-anchor="middle" font-style="italic">ProfPaulo</text>
+      <rect x="520" y="110" width="115" height="30" fill="#fff" stroke="#000"/><text x="577" y="129" text-anchor="middle">Aviso</text>
+    </g>
+    <!-- setas de heranca ate Carta -->
+    <path d="M62 110 V80 H320 V50" fill="none" stroke="#000" marker-end="url(#seta)"/>
+    <path d="M189 110 V80" fill="none" stroke="#000"/>
+    <path d="M316 110 V80" fill="none" stroke="#000"/>
+    <path d="M443 110 V80" fill="none" stroke="#000"/>
+    <path d="M577 110 V80 H320" fill="none" stroke="#000"/>
+    <!-- cartas concretas -->
+    <g font-size="10">
+      <rect x="5" y="190" width="115" height="96" fill="#fff" stroke="#000"/>
+      <text x="12" y="208">FuriaDo1Porcento</text><text x="12" y="226">ZeroCortado</text><text x="12" y="244">CodigoPurista</text><text x="12" y="262">PonteiroSelvagem</text>
+      <rect x="132" y="190" width="115" height="96" fill="#fff" stroke="#000"/>
+      <text x="139" y="208">LabiaInfinita</text><text x="139" y="226">HistoriaLonga</text><text x="139" y="244">CausoDeEngenharia</text><text x="139" y="262">PalestraDe3Horas</text>
+      <rect x="259" y="190" width="115" height="96" fill="#fff" stroke="#000"/>
+      <text x="266" y="208">InvasaoDoSO</text><text x="266" y="226">DDoSSilencioso</text><text x="266" y="244">MatarProcesso</text><text x="266" y="262">AcessoTotal</text>
+      <rect x="386" y="190" width="115" height="96" fill="#fff" stroke="#000"/>
+      <text x="393" y="208">PazInterior</text><text x="393" y="226">CalmariaDoBanco</text><text x="393" y="244">PausaProJoguinho</text><text x="393" y="262">Encapsulamento</text>
+    </g>
+    <path d="M62 190 V140" fill="none" stroke="#000" marker-end="url(#seta)"/>
+    <path d="M189 190 V140" fill="none" stroke="#000" marker-end="url(#seta)"/>
+    <path d="M316 190 V140" fill="none" stroke="#000" marker-end="url(#seta)"/>
+    <path d="M443 190 V140" fill="none" stroke="#000" marker-end="url(#seta)"/>
+    <text x="520" y="200" font-size="10">Classes em itálico</text>
+    <text x="520" y="214" font-size="10">são abstratas. A última</text>
+    <text x="520" y="228" font-size="10">carta de cada professor</text>
+    <text x="520" y="242" font-size="10">é lendária.</text>
+  </svg>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<div class="figura">
+  <p class="legenda">Figura 3 – Hierarquias dos chefes e das relíquias</p>
+  <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="11" role="img" aria-label="Diagrama de herança dos chefes e das relíquias">
+    <defs>
+      <marker id="seta2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+        <path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#000"/>
+      </marker>
+    </defs>
+    <!-- Jogador > Inimigo > chefes -->
+    <rect x="110" y="5" width="120" height="30" fill="#fff" stroke="#000"/><text x="170" y="24" text-anchor="middle" font-weight="bold">Jogador</text>
+    <rect x="110" y="75" width="120" height="30" fill="#fff" stroke="#000"/><text x="170" y="94" text-anchor="middle" font-weight="bold" font-style="italic">Inimigo</text>
+    <path d="M170 75 V35" fill="none" stroke="#000" marker-end="url(#seta2)"/>
+    <g font-size="10">
+      <rect x="5" y="150" width="150" height="26" fill="#fff" stroke="#000"/><text x="80" y="167" text-anchor="middle">BugDeCompilacao</text>
+      <rect x="185" y="150" width="150" height="26" fill="#fff" stroke="#000"/><text x="260" y="167" text-anchor="middle">FalhaDeSegmentacao</text>
+      <rect x="5" y="195" width="150" height="26" fill="#fff" stroke="#000"/><text x="80" y="212" text-anchor="middle">VazamentoDeMemoria</text>
+      <rect x="185" y="195" width="150" height="26" fill="#fff" stroke="#000"/><text x="260" y="212" text-anchor="middle">ProvaFinal</text>
+    </g>
+    <path d="M80 150 V128 H170 V105" fill="none" stroke="#000" marker-end="url(#seta2)"/>
+    <path d="M260 150 V128 H170" fill="none" stroke="#000"/>
+    <path d="M160 195 H170 V128" fill="none" stroke="#000"/>
+    <path d="M185 208 H170" fill="none" stroke="#000"/>
+    <path d="M155 208 H160" fill="none" stroke="#000"/>
+    <!-- Reliquia -->
+    <rect x="455" y="40" width="120" height="30" fill="#fff" stroke="#000"/><text x="515" y="59" text-anchor="middle" font-weight="bold" font-style="italic">Reliquia</text>
+    <g font-size="10">
+      <rect x="390" y="150" width="120" height="26" fill="#fff" stroke="#000"/><text x="450" y="167" text-anchor="middle">PendriveDaSorte</text>
+      <rect x="520" y="150" width="115" height="26" fill="#fff" stroke="#000"/><text x="577" y="167" text-anchor="middle">GarrafaDeCafe</text>
+      <rect x="390" y="195" width="120" height="26" fill="#fff" stroke="#000"/><text x="450" y="212" text-anchor="middle">FoneAntirruido</text>
+      <rect x="520" y="195" width="115" height="26" fill="#fff" stroke="#000"/><text x="577" y="212" text-anchor="middle">CadernoDoPaulo</text>
+    </g>
+    <path d="M450 150 V110 H515 V70" fill="none" stroke="#000" marker-end="url(#seta2)"/>
+    <path d="M577 150 V110 H515" fill="none" stroke="#000"/>
+    <path d="M510 208 H515 V110" fill="none" stroke="#000"/>
+    <path d="M520 208 H515" fill="none" stroke="#000"/>
+  </svg>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>O <b>polimorfismo</b> é o ponto central do jogo. A mão do jogador guarda ponteiros para a classe base <code>Carta</code>, mas cada elemento é, na verdade, uma carta concreta diferente. Quando o jogador clica em uma carta, o programa executa a chamada mostrada no Código 1, sem saber qual carta foi escolhida; em tempo de execução, o C++ chama a versão de <code>aplicarEfeito()</code> da classe real do objeto. O mesmo ocorre com os chefes, cujo turno é executado pelo método <code>jogarTurno()</code> da classe <code>Inimigo</code>. Esse método aplica as regras comuns a todos os chefes e chama o método virtual <code>executarAcao()</code>, que cada chefe implementa à sua maneira, seguindo o padrão <i>Template Method</i> (GAMMA <i>et al.</i>, 2000).</p>
+
+<div class="figura">
+  <p class="legenda">Código 1 – Chamada polimórfica e uma das implementações do efeito</p>
+<pre class="codigo">// main.cpp: o jogador clicou em uma carta da mão
+Carta&amp; carta = *baralho.getMao()[indice];
+mensagem = carta.aplicarEfeito(aluno, *chefe);   // escolhido ao executar
+
+// Cartas.hpp: a versão da carta "Fúria do 1%"
+class FuriaDo1Porcento : public ProfManzano {
+public:
+    std::string aplicarEfeito(Jogador&amp; aluno, Jogador&amp; inimigo) override {
+        int dano = -inimigo.alterarLP(-400);
+        return TextFormat("Manzano usou FURIA DO 1%%! %d de dano no chefe!",
+                          dano);
+    }
+};</pre>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>O <b>encapsulamento</b> está na classe <code>Jogador</code>: todos os atributos são privados, e a vida só pode ser alterada pelo método <code>alterarLP()</code>, que impede que ela fique abaixo de zero ou acima do máximo, como mostra o Código 2. O ataque dos chefes passa pelo método <code>receberAtaque()</code>, que consome o escudo antes de reduzir a vida. Assim, nenhuma parte do programa consegue deixar o jogador em um estado inválido.</p>
+
+<div class="figura">
+  <p class="legenda">Código 2 – Encapsulamento da vida na classe Jogador</p>
+<pre class="codigo">class Jogador {
+private:
+    std::string nome;
+    int lp;          // pontos de vida atuais
+    int lpMaximo;    // teto de cura
+    int escudo = 0;
+    // ... demais efeitos, todos privados
+public:
+    // Única porta de entrada para mudar a vida
+    int alterarLP(int valor) {
+        int anterior = lp;
+        lp = std::clamp(lp + valor, 0, lpMaximo);
+        return lp - anterior;
+    }
+};</pre>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>O Quadro 3 resume onde cada pilar aparece no sistema.</p>
+
+<div class="figura">
+  <p class="legenda">Quadro 3 – Os pilares da orientação a objetos no jogo</p>
+  <table class="quadro">
+    <tr><th style="width: 20%;">Pilar</th><th>Onde aparece no projeto</th></tr>
+    <tr><td>Abstração</td><td>Classes abstratas <code>Carta</code>, <code>Inimigo</code> e <code>Reliquia</code>, com métodos virtuais puros.</td></tr>
+    <tr><td>Encapsulamento</td><td>Atributos privados de <code>Jogador</code> e <code>Baralho</code>, alterados apenas por métodos que validam as regras.</td></tr>
+    <tr><td>Herança</td><td><code>Carta → ProfManzano → FuriaDo1Porcento</code>; <code>Jogador → Inimigo → FalhaDeSegmentacao</code>; <code>Reliquia → GarrafaDeCafe</code>.</td></tr>
+    <tr><td>Polimorfismo</td><td><code>aplicarEfeito()</code>, <code>getIcone()</code>, <code>planejar()</code>, <code>executarAcao()</code> e <code>aoIniciarTurno()</code>, chamados por ponteiros ou referências para a classe base.</td></tr>
+  </table>
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>Quanto à memória, todas as cartas, chefes e relíquias são criados com <code>std::make_unique</code>. Cada carta tem um único dono por vez e passa da pilha de compra para a mão e da mão para o descarte com <code>std::move</code>, sem cópias. As classes base possuem destrutor virtual, garantindo que, ao destruir um objeto por meio de um ponteiro para a classe base, o destrutor correto da subclasse seja chamado.</p>
+
+<h3>2.3.4 Interface gráfica, efeitos e sons</h3>
+
+<p>A interface foi construída com a Raylib, que oferece funções simples para abrir a janela, desenhar retângulos e textos e ler o mouse e o teclado. O programa segue o laço clássico de jogos: a cada quadro, a 60 quadros por segundo, a classe <code>Jogo</code> atualiza o estado (cliques, turnos e animações) e depois desenha a tela. As telas são controladas por uma enumeração de estados: título, instruções, apresentação do chefe, turno do jogador, turno do chefe, chefe derrotado, recompensa, derrota e vitória.</p>
+
+<p>Todas as figuras, como as cartas, os chefes e os ícones, são desenhadas a partir de vetores de texto, em que cada caractere corresponde a um pixel de uma cor. Para dar mais vida ao jogo, foram criados efeitos de partículas, números de dano que sobem pela tela, a animação da carta voando até o alvo e o tremor de tela ao receber dano. Os sons são gerados matematicamente, combinando ondas quadradas, triangulares e ruído. Por fim, o modo Raio-X da POO, ativado pela tecla F1, usa o operador <code>typeid</code> para exibir em tempo de execução o nome da classe real de cada carta e chefe, além das últimas chamadas de métodos virtuais, o que facilita demonstrar o polimorfismo durante a apresentação.</p>
+
+<h3>2.3.5 Etapas do desenvolvimento e testes</h3>
+
+<p>O desenvolvimento foi realizado nas seguintes etapas:</p>
+<ol class="alineas">
+  <li>a) protótipo: janela de 800 por 600 pixels, quatro cartas (uma por professor), um inimigo e a separação inicial do código em arquivos;</li>
+  <li>b) identidade visual: troca dos retângulos simples pelo estilo <i>pixel-art</i>, com o chefe animado e ícones próprios para cada carta;</li>
+  <li>c) integração com o Qt Creator: criação do <code>CMakeLists.txt</code> e configuração do <i>kit</i> com MinGW, CMake e GDB;</li>
+  <li>d) mecânica de jogo de cartas: baralho com pilhas de compra e descarte, energia em cafés, doze cartas comuns e herança em três níveis;</li>
+  <li>e) conteúdo e acabamento: quatro chefes, recompensas, cartas lendárias, relíquias, efeitos visuais, sons, telas de título e instruções e o modo Raio-X;</li>
+  <li>f) revisão: padronização de nomes, textos e comentários em português, formatação do código e preparação do repositório.</li>
+</ol>
+
+<p>Ao final de cada etapa, o projeto era compilado com as opções <code>-Wall -Wextra</code>, que ativam os avisos do compilador, e só seguia para a próxima etapa sem nenhum aviso. Os testes foram feitos de duas formas: jogando partidas completas, inclusive com um modo de demonstração (tecla F9) que vence o chefe atual para chegar rapidamente às telas finais; e com um programa de testes em modo texto, que verificou automaticamente 25 regras do jogo, como a mudança de fase da Prova Final, o roubo de café pelo Vazamento de Memória, o funcionamento do atordoamento e a remoção das cartas Aviso ao fim de cada luta.</p>
+
+<!-- ================= 3 RESULTADOS OBTIDOS ================ -->
+<h1>3 Resultados obtidos</h1>
+
+<p>O resultado do trabalho é um jogo completo e estável, que compila sem avisos e gera um único executável, <code>DueloDeCartas.exe</code>, que funciona sem a instalação de nenhum outro programa. O código-fonte, as capturas de tela e este relatório estão disponíveis no repositório <code>https://github.com/GuilhermeeIG/CJOPROO</code>. As figuras a seguir mostram as principais telas do sistema.</p>
+
+<p>A Figura 4 mostra a tela inicial, com o nome do jogo, os quatro professores, o primeiro chefe animado e os botões Jogar, Como jogar e Sair.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 4 – Tela inicial do jogo</p>
+  <img src="../capturas/01-tela-inicial.png" alt="Tela inicial com o título Duelo de Cartas, os quatro professores e os botões do menu">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>A tela “Como jogar”, apresentada na Figura 5, resume as regras e as teclas de atalho, para que qualquer pessoa consiga jogar sem explicação prévia.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 5 – Tela “Como jogar”</p>
+  <img src="../capturas/02-como-jogar.png" alt="Tela com as instruções do jogo">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>Antes de cada luta, o chefe é apresentado com o seu nome e uma fala de entrada, como mostra a Figura 6.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 6 – Apresentação do primeiro chefe</p>
+  <img src="../capturas/03-apresentacao-chefe.png" alt="Painel com a etapa 1 de 4 e a fala do Bug de Compilação">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>A Figura 7 mostra a tela de luta. No topo ficam as barras de vida do aluno e do chefe; no centro, o chefe, a caixa “Próxima ação” e a caixa de mensagens; abaixo, os cafés disponíveis, o botão “Fim de turno” e as cinco cartas da mão, com as pilhas de compra e de descarte nas laterais.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 7 – Tela de luta</p>
+  <img src="../capturas/04-tela-de-luta.png" alt="Tela de luta com o Bug de Compilação, a caixa de próxima ação e cinco cartas na mão">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>Quando uma carta é jogada, o jogo exibe os efeitos visuais descritos na seção 2.3.4. Na Figura 8, a carta “Invasão do S.O.” acabou de ser usada: o chefe pisca, aparecem as partículas e o número de dano, e o estado “BIOS corrompida” passa a ser indicado ao lado do chefe.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 8 – Efeitos visuais de uma carta jogada</p>
+  <img src="../capturas/05-carta-jogada.png" alt="Chefe recebendo dano com partículas e o aviso de BIOS corrompida">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>A Figura 9 mostra o modo Raio-X da POO. Acima de cada carta aparece o nome da sua classe real e das classes das quais ela herda; abaixo do chefe, a sua hierarquia; e, no painel à esquerda, as últimas chamadas de métodos virtuais, como <code>CalmariaDoBanco::<wbr>aplicarEfeito()</code>.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 9 – Modo Raio-X da POO</p>
+  <img src="../capturas/06-raio-x.png" alt="Tela de luta com o nome da classe de cada carta e o painel de chamadas virtuais">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>Após vencer um chefe, o jogador chega à tela de recompensa (Figura 10), onde recebe vida, ganha uma relíquia e escolhe uma entre três cartas novas para o baralho.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 10 – Tela de recompensa</p>
+  <img src="../capturas/07-recompensa.png" alt="Tela de etapa concluída com a nova relíquia e três cartas para escolher">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>A Figura 11 mostra a segunda fase do chefe final. Ao chegar à metade da vida, a Prova Final muda de cor, passa a anunciar a ação “Tempo acabando” e seus ataques ficam mais fortes a cada turno. Na mão do jogador também é possível ver uma carta Aviso, colocada no baralho pelo chefe.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 11 – Segunda fase do chefe final</p>
+  <img src="../capturas/08-prova-final-fase-2.png" alt="Luta contra a Prova Final na fase 2, com a ação Tempo acabando">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<p>Por fim, ao derrotar os quatro chefes, o jogador vê a tela de vitória (Figura 12), com confetes, o resumo da partida e as opções de jogar novamente ou voltar ao menu.</p>
+
+<div class="figura">
+  <p class="legenda">Figura 12 – Tela de vitória</p>
+  <img src="../capturas/09-vitoria.png" alt="Tela de vitória com a mensagem Nota 10 e Você venceu">
+  <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
+</div>
+
+<!-- ===================== 4 CONCLUSÃO ===================== -->
+<h1>4 Conclusão</h1>
+
+<p>O trabalho atingiu o objetivo de desenvolver, em C++ e com o Qt Creator, um sistema orientado a objetos com interface gráfica completo e funcional. Os quatro pilares da POO foram aplicados de forma concreta: a abstração nas classes <code>Carta</code>, <code>Inimigo</code> e <code>Reliquia</code>; o encapsulamento na proteção do estado do jogador; a herança em hierarquias de até três níveis; e o polimorfismo na chamada única que executa dezessete efeitos diferentes. O uso de ponteiros inteligentes eliminou a necessidade de liberar memória manualmente, e a compilação com todos os avisos ativados ajudou a manter a qualidade do código.</p>
+
+<p>O formato de jogo mostrou-se uma boa escolha para estudar orientação a objetos. Acrescentar uma nova carta, por exemplo, exige apenas criar uma nova classe que herda do professor e implementa o seu efeito, sem alterar o restante do programa, o que demonstra na prática a vantagem de um código organizado em classes. O modo Raio-X, por sua vez, permitiu visualizar durante a execução conceitos que normalmente só são vistos no código.</p>
+
+<p>Entre as principais dificuldades, destacam-se a organização do controle de turnos e de telas, resolvida com uma enumeração de estados, e a configuração do ambiente, que exigiu integrar o Qt Creator, o CMake, o compilador MinGW e a biblioteca Raylib.</p>
+
+<h2>4.1 Sugestões de melhorias</h2>
+
+<p>Como continuação do projeto, sugerem-se as seguintes melhorias:</p>
+<ol class="alineas">
+  <li>a) salvar o progresso e um placar das melhores partidas em arquivo;</li>
+  <li>b) criar uma versão da interface com os componentes do próprio Qt (Qt Widgets ou QML), aproveitando ainda mais o Qt Creator;</li>
+  <li>c) adicionar novos chefes, cartas e relíquias, além de um modo para dois jogadores;</li>
+  <li>d) usar uma fonte com suporte a acentos, já que a fonte padrão da Raylib não exibe caracteres acentuados;</li>
+  <li>e) criar testes automatizados com uma biblioteca de testes, como o Qt Test, para verificar as regras a cada alteração;</li>
+  <li>f) gerar versões para Linux e para navegadores, recursos que a Raylib já oferece.</li>
+</ol>
+
+<!-- ===================== REFERÊNCIAS ===================== -->
+<section class="referencias" style="break-before: page;">
+  <p class="titulo-pre" style="text-align: center; font-weight: bold; margin-bottom: 18pt;">REFERÊNCIAS</p>
+  <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <b>NBR 6023</b>: informação e documentação: referências: elaboração. 2. ed. Rio de Janeiro: ABNT, 2018.</p>
+  <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <b>NBR 14724</b>: informação e documentação: trabalhos acadêmicos: apresentação. 3. ed. Rio de Janeiro: ABNT, 2011.</p>
+  <p>CMAKE. <b>CMake documentation</b>. [<i>S. l.</i>]: Kitware, 2026. Disponível em: https://cmake.org/documentation/. Acesso em: 7 dez. 2026.</p>
+  <p>CPPREFERENCE. <b>C++ reference</b>. [<i>S. l.</i>], 2026. Disponível em: https://en.cppreference.com/. Acesso em: 7 dez. 2026.</p>
+  <p>DEITEL, Harvey M.; DEITEL, Paul J. <b>C++</b>: como programar. 5. ed. São Paulo: Pearson Prentice Hall, 2006.</p>
+  <p>GAMMA, Erich <i>et al.</i> <b>Padrões de projeto</b>: soluções reutilizáveis de software orientado a objetos. Porto Alegre: Bookman, 2000.</p>
+  <p>INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <b>ISO/IEC 14882:2017</b>: programming languages: C++. Geneva: ISO, 2017.</p>
+  <p>RAYLIB. <b>raylib</b>: a simple and easy-to-use library to enjoy videogames programming. [<i>S. l.</i>], 2026. Disponível em: https://www.raylib.com/. Acesso em: 7 dez. 2026.</p>
+  <p>STROUSTRUP, Bjarne. <b>Princípios e práticas de programação com C++</b>. Porto Alegre: Bookman, 2012.</p>
+  <p>THE QT COMPANY. <b>Qt Creator</b>: development tools. [<i>S. l.</i>], 2026. Disponível em: https://www.qt.io/product/development-tools. Acesso em: 7 dez. 2026.</p>
+</section>
+
+</body>
+</html>
