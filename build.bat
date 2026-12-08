@@ -27,7 +27,7 @@ if not exist "raylib\include\raylib.h" (
 )
 
 echo Compilando...
-g++ main.cpp -o DueloDeCartas.exe -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter ^
+g++ main.cpp -o DueloDeCartas.exe -std=c++17 -O2 -Wall -Wextra ^
     -Iraylib\include -Lraylib\lib ^
     -lraylib -lopengl32 -lgdi32 -lwinmm ^
     -static -static-libgcc -static-libstdc++ -mwindows

@@ -2,50 +2,147 @@
             IFSP DUELO DE CARTAS - LISTA DE CARTAS
 ==============================================================
 
-COMO FUNCIONA:
-  - Voce tem 3 cafes por turno. Cada carta custa cafes.
-  - A mao sempre e completada ate 5 cartas, sorteadas entre as 12.
-  - As cartas que voce nao jogar continuam na mao.
+COMO LER:
+  Custo   = quantos cafés a carta gasta (você tem 3 por turno)
+  Tipo    = categoria da carta
+  ATQ/DEF = status do professor (só decorativo)
+
+Baralho inicial: 24 cartas (2 cópias de cada carta comum).
+As cartas LENDÁRIAS só aparecem como recompensa depois de vencer um chefe.
 
 
 --------------------------------------------------------------
- PROF. MANZANO (vermelho) - dano forte
+ PROF. MANZANO - O Purista de C++        (vermelho | ATQ 2500 / DEF 1000)
+ Estilo: dano bruto
 --------------------------------------------------------------
-[2 cafes] FURIA DO 1%         -> Causa 400 de dano no chefe.
-[1 cafe]  ZERO CORTADO        -> Causa 150 de dano.
-[3 cafes] CODIGO PURISTA      -> Causa 700 de dano, mas voce perde 150 LP.
+
+[2 cafés] FÚRIA DO 1%                          Tipo: ATAQUE
+  "Só os 1% programadores cortam o zero."
+  -> Causa 400 de dano no chefe.
+
+[1 café]  ZERO CORTADO                         Tipo: ATAQUE
+  -> Causa 150 de dano.
+  -> Se o chefe estiver ATORDOADO, causa o dobro (300).
+
+[3 cafés] CÓDIGO PURISTA                       Tipo: ATAQUE+
+  "C++ puro, sem biblioteca nenhuma!"
+  -> Causa 700 de dano no chefe.
+  -> MAS o aluno perde 150 LP de estresse.
+
 
 --------------------------------------------------------------
- PROF. AVELINO (laranja) - conversa e controle
+ PROF. AVELINO - O Bardo da Engenharia   (laranja | ATQ 1200 / DEF 2200)
+ Estilo: controle (atordoar, enfraquecer, comprar cartas)
 --------------------------------------------------------------
-[2 cafes] LABIA INFINITA      -> O chefe fica ATORDOADO e perde a vez.
-[1 cafe]  HISTORIA LONGA      -> Causa 200 de dano.
-[3 cafes] PALESTRA DE 3 HORAS -> O chefe perde a vez 2 vezes.
+
+[2 cafés] LÁBIA INFINITA                       Tipo: CONTROLE
+  "Uma história que nunca acaba."
+  -> O chefe fica ATORDOADO e perde o próximo ataque.
+
+[1 café]  HISTÓRIA LONGA                       Tipo: CONTROLE
+  -> Causa 150 de dano.
+  -> O chefe fica com PREGUIÇA: o próximo ataque dele cai 150.
+
+[1 café]  CAUSO DE ENGENHARIA                  Tipo: SUPORTE
+  "Todo causo do Avelino ensina alguma coisa."
+  -> Você compra 2 cartas.
+
 
 --------------------------------------------------------------
- PROF. JOSIVAN (azul) - hacker de sistemas
+ PROF. JOSIVAN - O Fantasma de S.O. e Redes (azul | ATQ 1600 / DEF 1500)
+ Estilo: dano contínuo e roubo de vida
 --------------------------------------------------------------
-[2 cafes] INVASAO DO S.O.     -> Danifica a BIOS: o chefe perde 150 LP
-                                 por 3 turnos.
-[2 cafes] DDOS SILENCIOSO     -> Causa 300 de dano e voce cura 100 LP.
-[1 cafe]  MATAR PROCESSO      -> Causa 200 de dano.
+
+[2 cafés] INVASÃO DO S.O.                      Tipo: CONTÍNUO
+  "Josivan invade o sistema e danifica a BIOS."
+  -> Causa 100 de dano agora.
+  -> BIOS CORROMPIDA: o chefe perde 150 LP por turno durante 3 turnos.
+
+[2 cafés] DDoS SILENCIOSO                      Tipo: ATAQUE
+  "Rouba dados pela rede."
+  -> Causa 300 de dano no chefe.
+  -> Cura 100 LP do aluno.
+
+[1 café]  MATAR PROCESSO                       Tipo: ATAQUE
+  "Mata o processo do chefe sem dó nem piedade."
+  -> Causa 200 de dano.
+
 
 --------------------------------------------------------------
- PROF. PAULO (verde) - cura e protecao
+ PROF. PAULO - O Zen dos Objetos         (verde | ATQ 1000 / DEF 2800)
+ Estilo: suporte (cura, escudo, café)
 --------------------------------------------------------------
-[2 cafes] PAZ INTERIOR        -> Voce cura 500 LP.
-[1 cafe]  CALMARIA DO BANCO   -> Voce ganha 300 de escudo
-                                 (dura ate o ataque do chefe).
-[1 cafe]  PAUSA PRO JOGUINHO  -> Voce ganha +2 cafes na hora.
+
+[2 cafés] PAZ INTERIOR                         Tipo: CURA
+  "Paulo respira fundo e a turma relaxa."
+  -> O aluno recupera 500 LP.
+
+[1 café]  CALMARIA DO BANCO                    Tipo: DEFESA
+  "Banco de dados em paz, nenhuma transação perdida."
+  -> Ganha 300 de ESCUDO contra o próximo ataque.
+
+[0 cafés] PAUSA PRO JOGUINHO                   Tipo: SUPORTE
+  "Paulo joga um joguinho e acalma a turma."
+  -> Ganha +1 café.
+  -> Compra 1 carta.
 
 
 ==============================================================
- DICAS
+ CARTAS LENDÁRIAS (borda dourada - só como recompensa)
 ==============================================================
-- Pausa pro Joguinho custa 1 e da 2: e como ganhar 1 cafe a mais.
-- Use Labia Infinita ou Palestra quando o chefe for dar um ataque forte.
-- Calmaria do Banco protege so ate o proximo ataque do chefe.
-- Contra a Prova Final, guarde cura e escudo para a fase TEMPO ACABANDO.
-- Para criar uma carta nova: crie uma classe que herda do professor,
-  escreva o aplicarEfeito() e coloque ela no sortearCarta()
-  (tudo no arquivo Professores.hpp).
+
+[2 cafés] PONTEIRO SELVAGEM       (Manzano)    Tipo: ATAQUE
+  "Um ponteiro sem inicializar aponta pra qualquer lugar."
+  -> Causa entre 100 e 900 de dano (aleatório).
+
+[3 cafés] PALESTRA DE 3 HORAS     (Avelino)    Tipo: CONTROLE
+  "A história da engenharia desde 1950."
+  -> O chefe fica ATORDOADO por 2 turnos.
+
+[3 cafés] ACESSO TOTAL            (Josivan)    Tipo: CONTÍNUO
+  "Josivan vira administrador do sistema."
+  -> Causa 200 de dano agora.
+  -> BIOS CORROMPIDA forte: 250 por turno durante 3 turnos.
+
+[2 cafés] ENCAPSULAMENTO          (Paulo)      Tipo: DEFESA
+  "Dados privados ninguém toca!"
+  -> Ganha 500 de ESCUDO.
+  -> Cura 200 LP.
+
+
+==============================================================
+ CARTA DOS CHEFES (maldição)
+==============================================================
+
+[1 café]  AVISO                                Tipo: MALDIÇÃO
+  Colocada no seu baralho pelo Bug de Compilação e pela Prova Final.
+  -> Não faz nada, só ocupa espaço na mão.
+  -> Ao ser jogada, sai do baralho de vez.
+  -> No fim de cada luta, todos os Avisos somem.
+
+
+==============================================================
+ COMBOS E DICAS
+==============================================================
+
+* LÁBIA INFINITA + ZERO CORTADO (3 cafés no total):
+  atordoe primeiro, depois o Zero Cortado causa 300 em vez de 150.
+
+* PALESTRA DE 3 HORAS: 2 turnos sem apanhar. Use quando o
+  "PRÓXIMA AÇÃO" do chefe estiver muito alto.
+
+* INVASÃO DO S.O. / ACESSO TOTAL: jogue cedo na luta, para o dano
+  da BIOS ter tempo de render os 3 turnos.
+
+* CALMARIA DO BANCO e ENCAPSULAMENTO: o escudo dura só até o fim
+  do turno do chefe, então jogue no mesmo turno em que vai apanhar.
+
+* PAUSA PRO JOGUINHO custa 0: sempre vale jogar (café + carta).
+
+* CÓDIGO PURISTA é forte, mas cuidado quando a sua vida estiver baixa.
+
+* Contra a FALHA DE SEGMENTAÇÃO: de 4 em 4 turnos ela destrói o
+  seu escudo ("ACESSO INVÁLIDO"). Nesses turnos, prefira curar.
+
+* Contra o VAZAMENTO DE MEMÓRIA: nos turnos de "VAZAMENTO" você vai
+  ter 1 café a menos no turno seguinte. Guarde cartas baratas.
