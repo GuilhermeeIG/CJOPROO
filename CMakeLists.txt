@@ -10,17 +10,10 @@ add_executable(DueloDeCartas
     Jogador.hpp
     Carta.hpp
     Professores.hpp
-    Pixel.hpp
-    Baralho.hpp
-    Cartas.hpp
-    Inimigos.hpp
-    Reliquias.hpp
-    Efeitos.hpp
-    Sons.hpp
-    RaioX.hpp
+    Chefes.hpp
 )
 
-target_compile_options(DueloDeCartas PRIVATE -Wall -Wextra)
+target_compile_options(DueloDeCartas PRIVATE -Wall -Wextra -Wno-unused-parameter)
 
 # Raylib pre-compilada que esta na pasta ./raylib do projeto
 target_include_directories(DueloDeCartas PRIVATE ${CMAKE_SOURCE_DIR}/raylib/include)
