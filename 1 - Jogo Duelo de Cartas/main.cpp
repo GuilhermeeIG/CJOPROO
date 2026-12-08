@@ -10,7 +10,7 @@
 #include "Jogo.h"
 #include "Pixel.h"
 
-// Icone da janela gerado a partir da figura do Bug (sem arquivo de imagem)
+// Cria o icone da janela a partir do desenho do Bug (sem arquivo de imagem).
 void definirIconeDaJanela() {
     BugDeCompilacao bug;
     const auto& figura = bug.getFigura(0);
@@ -25,7 +25,10 @@ void definirIconeDaJanela() {
     UnloadImage(icone);
 }
 
+// Funcao principal: abre a janela e o audio e roda o laco do jogo ate fechar
+// a janela ou clicar em SAIR.
 int main() {
+    // Abre a janela 1280x720 e o audio, e trava o jogo em 60 quadros por segundo
     InitWindow(LARGURA_TELA, ALTURA_TELA, "IFSP Duelo de Cartas");
     definirIconeDaJanela();
     InitAudioDevice();
@@ -33,6 +36,7 @@ int main() {
     SetExitKey(KEY_NULL);  // ESC volta de tela em vez de fechar o jogo
 
     {
+        // O laco do jogo: a cada volta atualiza as regras e desenha a tela
         Jogo jogo;
         while (!WindowShouldClose() && !jogo.querSair()) {
             jogo.atualizar();

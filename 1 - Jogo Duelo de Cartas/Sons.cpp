@@ -1,6 +1,13 @@
+// =========================================================
+// Sons.cpp: os sons 8-bit, gerados por matematica (sem arquivo de audio).
+// =========================================================
 #include "Sons.h"
 
+// Cria um som a partir de notas, sem arquivo de audio.
+// Para cada nota gera 22050 amostras por segundo da onda escolhida,
+// com a frequencia deslizando do inicio ao fim e o volume caindo (envelope).
 Sound Sons::sintetizar(const std::vector<Nota>& notas, float volume) {
+    // 22050 amostras por segundo (qualidade de video game antigo)
     const int taxa = 22050;
     std::vector<short> amostras;
     float fase = 0, ruido = 0, contadorRuido = 0;
@@ -11,10 +18,12 @@ Sound Sons::sintetizar(const std::vector<Nota>& notas, float volume) {
         for (int i = 0; i < total; i++) {
             float p = (float)i / total;
             float freq = n.freqInicio + (n.freqFim - n.freqInicio) * p;
+            // fase = em que ponto da onda estamos (de 0 a 1)
             fase += freq / taxa;
             fase -= std::floor(fase);
 
             float v;
+            // Valor da onda neste instante (entre -1 e 1)
             if (n.onda == QUADRADA) {
                 v = fase < 0.5f ? 1.0f : -1.0f;
             } else if (n.onda == TRIANGULO) {
@@ -28,12 +37,14 @@ Sound Sons::sintetizar(const std::vector<Nota>& notas, float volume) {
                 }
                 v = ruido;
             }
+            // Envelope: o volume sobe rapido no comeco e cai ate o fim da nota
             float ataque = std::min(1.0f, i / (0.004f * taxa));
             float envelope = ataque * (1.0f - p);
             amostras.push_back((short)(v * envelope * volume * 32000));
         }
     }
 
+    // Monta a onda no formato da Raylib e transforma em Sound
     Wave onda = {};
     onda.frameCount = (unsigned int)amostras.size();
     onda.sampleRate = taxa;
@@ -43,11 +54,13 @@ Sound Sons::sintetizar(const std::vector<Nota>& notas, float volume) {
     return LoadSoundFromWave(onda);  // a Raylib copia os dados
 }
 
-// Precisa ser criado DEPOIS de InitAudioDevice()
+// Construtor: cria todos os sons do jogo, um por um.
+// Precisa ser criado DEPOIS de InitAudioDevice().
 Sons::Sons() {
     pronto = IsAudioDeviceReady();
     if (!pronto) return;  // PC sem placa de som: o jogo roda mudo
 
+    // Cada som: lista de notas {frequencia inicial, frequencia final, duracao, onda}, volume
     sons[Clique]     = sintetizar({{880, 880, 0.04f, QUADRADA}}, 0.15f);
     sons[JogarCarta] = sintetizar({{400, 900, 0.07f, QUADRADA}}, 0.15f);
     sons[DanoChefe]  = sintetizar({{5000, 600, 0.18f, RUIDO}}, 0.35f);
@@ -70,15 +83,19 @@ Sons::Sons() {
                                    {80, 640, 0.4f, QUADRADA}}, 0.2f);
 }
 
+// Destrutor: libera os sons da memoria quando o objeto Sons e destruido.
 Sons::~Sons() {
     if (!pronto) return;
     for (Sound& s : sons) UnloadSound(s);
 }
 
+// Toca um som (se o audio estiver funcionando e o jogo nao estiver mudo).
 void Sons::tocar(Id id) const {
     if (pronto && !mudo) PlaySound(sons[id]);
 }
 
+// Liga e desliga o som (tecla M).
 void Sons::alternarMudo() { mudo = !mudo; }
 
+// Verdadeiro se o som esta desligado.
 bool Sons::estaMudo() const { return mudo; }

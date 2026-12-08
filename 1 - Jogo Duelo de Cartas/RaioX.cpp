@@ -1,3 +1,6 @@
+// =========================================================
+// RaioX.cpp: descobre o nome da classe real de um objeto (typeid).
+// =========================================================
 #include "RaioX.h"
 
 #include <cstdlib>

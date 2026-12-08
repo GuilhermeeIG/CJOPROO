@@ -24,30 +24,30 @@ const Color CAFE    = {150, 90, 50, 255};
 const Color ROXO    = {170, 90, 240, 255};
 const Color AZUL    = {70, 140, 255, 255};
 
-// Converte um caractere da figura em cor ('.' = transparente)
+// Converte uma letra da figura em cor (R vermelho, K preto, '.' transparente...).
 Color corDoPixel(char c);
 
-// Desenha uma figura: cada caractere vira um bloco "escala x escala".
-// Se "tinta" for uma cor visivel, todos os pixels saem nessa cor
-// (ex.: branco quando o chefe leva dano).
+// Desenha uma figura feita de texto: cada letra vira um quadradinho colorido
+// de "escala x escala" pixels. Se "tinta" for visivel, pinta tudo dessa cor
+// (e assim que o chefe fica branco quando leva dano).
 void desenharFigura(const std::vector<std::string>& figura, int x, int y, int escala,
                     Color tinta = BLANK);
 
-// Painel com cantos "em degrau", tipico de jogos 8/16-bit
+// Desenha um painel com os cantos "em degrau", como nos jogos antigos.
 void desenharPainel(Rectangle r, Color fundo, Color borda, int px = 4);
 
-// Barra de vida em blocos (segmentada)
+// Barra de vida feita de 25 blocos; os blocos cheios mostram a vida que resta.
 void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Color cor);
 
-// A fonte padrao da Raylib e pixelada em 10px: so usamos 10, 20 e 40
-// para ficar nitido. Se nao couber em 20, cai para 10.
+// Escolhe o tamanho da fonte: se o texto nao cabe na largura, cai pela metade (20 -> 10).
 int fonteQueCabe(const std::string& texto, int fonte, int larguraMax);
 
-// Texto com quebra de linha automatica. Retorna quantas linhas usou.
+// Escreve um texto quebrando a linha quando passa da largura.
+// Devolve quantas linhas usou.
 int desenharTextoQuebrado(const std::string& texto, int x, int y, int larguraMax,
                           int tamanhoFonte, Color cor, int espacoLinha);
 
-// Xicara de cafe 8x8 (icone da energia)
+// Desenho da xicara de cafe (icone da energia).
 const std::vector<std::string>& figuraCafe();
 
 }  // namespace Pixel

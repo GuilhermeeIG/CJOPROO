@@ -1,32 +1,45 @@
+// =========================================================
+// Carta.cpp: o codigo da classe base Carta (declarada em Carta.h).
+// Tudo o que e igual em todas as cartas: dados, getters e o desenho da carta.
+// =========================================================
 #include "Carta.h"
 
+// Construtor: guarda os dados da carta. A posicao (hitbox) comeca em 0,0
+// e depois o Jogo muda com setPosicao().
 Carta::Carta(const std::string& nome, const std::string& professor, const std::string& tipo,
              const std::string& descricao, int custo, int ataque, int defesa, Color cor)
     : nome(nome), professor(professor), tipo(tipo), descricao(descricao),
       custo(custo), ataque(ataque), defesa(defesa), corTema(cor),
       hitbox{0, 0, LARGURA, ALTURA} {}
 
+// Nome da carta (ex.: "Furia do 1%").
 const std::string& Carta::getNome() const { return nome; }
 
+// Quantos cafes custa para jogar.
 int Carta::getCusto() const { return custo; }
 
+// Cor do professor da carta (vermelho, laranja, azul ou verde).
 Color Carta::getCorTema() const { return corTema; }
 
+// Retangulo da carta na tela (usado para desenhar e para saber se foi clicada).
 Rectangle Carta::getHitbox() const { return hitbox; }
 
+// Muda a posicao da carta na tela.
 void Carta::setPosicao(float x, float y) { hitbox.x = x; hitbox.y = y; }
 
 // ===== Virtuais com versao padrao (subclasses PODEM sobrescrever) =====
+// Versao padrao: a carta NAO e lendaria. As 4 lendarias sobrescrevem e devolvem true.
 bool Carta::ehLendaria() const { return false; }
 
-// so aparece como recompensa
+// Versao padrao: a carta NAO e maldicao. So o Aviso sobrescreve e devolve true.
 bool Carta::ehMaldicao() const { return false; }
 
-// Aviso: sai do baralho ao ser jogada
+// Texto com a classe mae, mostrado no Raio-X (F1). Cada professor sobrescreve.
 std::string Carta::getClasseMae() const { return "Carta"; }
 
-// Desenho comum a todas as cartas, no estilo de um jogo de cartas.
-// "destacada" = mouse em cima; "jogavel" = tem cafe suficiente.
+// Desenha a carta inteira: moldura, nome, arte, custo, professor, descricao e ATQ/DEF.
+// "destacada" = mouse em cima; "jogavel" = o aluno tem cafe para jogar.
+// E igual para todas as cartas, por isso fica na classe base.
 void Carta::desenhar(bool destacada, bool jogavel) const {
     int x = (int)hitbox.x, y = (int)hitbox.y;
     int w = (int)LARGURA, h = (int)ALTURA;
@@ -87,7 +100,8 @@ void Carta::desenhar(bool destacada, bool jogavel) const {
     if (!jogavel) DrawRectangle(x, y, w, h, Fade(BLACK, 0.45f));
 }
 
-// Verso da carta (usado nas pilhas de compra/descarte)
+// Desenha as costas da carta (pilhas de compra e descarte).
+// static: nao precisa de uma carta para ser chamada.
 void Carta::desenharVerso(Rectangle r) {
     Pixel::desenharPainel(r, Color{40, 30, 90, 255}, Pixel::BORDA, 4);
     for (int yy = (int)r.y + 14; yy < r.y + r.height - 14; yy += 12) {

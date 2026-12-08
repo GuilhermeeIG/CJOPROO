@@ -22,6 +22,7 @@
 
 // ======================= MANZANO =========================
 
+// Furia do 1% (2 cafes): 400 de dano no chefe.
 class FuriaDo1Porcento : public ProfManzano {
 public:
     FuriaDo1Porcento();
@@ -29,6 +30,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Zero Cortado (1 cafe): 150 de dano, ou 300 se o chefe estiver atordoado.
 class ZeroCortado : public ProfManzano {
 public:
     ZeroCortado();
@@ -36,6 +38,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Codigo Purista (3 cafes): 700 de dano no chefe e o aluno perde 150 de vida.
 class CodigoPurista : public ProfManzano {
 public:
     CodigoPurista();
@@ -45,6 +48,7 @@ public:
 
 // ======================= AVELINO =========================
 
+// Labia Infinita (2 cafes): atordoa o chefe por 1 turno.
 class LabiaInfinita : public ProfAvelino {
 public:
     LabiaInfinita();
@@ -52,6 +56,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Historia Longa (1 cafe): 150 de dano e o proximo ataque do chefe perde 150 (preguica).
 class HistoriaLonga : public ProfAvelino {
 public:
     HistoriaLonga();
@@ -59,6 +64,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Causo de Engenharia (1 cafe): compra 2 cartas.
 class CausoDeEngenharia : public ProfAvelino {
 public:
     CausoDeEngenharia();
@@ -68,6 +74,7 @@ public:
 
 // ======================= JOSIVAN =========================
 
+// Invasao do S.O. (2 cafes): 100 de dano agora e BIOS corrompida: 150 por turno durante 3 turnos.
 class InvasaoDoSO : public ProfJosivan {
 public:
     InvasaoDoSO();
@@ -75,6 +82,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// DDoS Silencioso (2 cafes): 300 de dano no chefe e cura 100 do aluno.
 class DDoSSilencioso : public ProfJosivan {
 public:
     DDoSSilencioso();
@@ -82,6 +90,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Matar Processo (1 cafe): 200 de dano no chefe.
 class MatarProcesso : public ProfJosivan {
 public:
     MatarProcesso();
@@ -91,6 +100,7 @@ public:
 
 // ======================== PAULO ==========================
 
+// Paz Interior (2 cafes): cura 500 de vida do aluno.
 class PazInterior : public ProfPaulo {
 public:
     PazInterior();
@@ -98,6 +108,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Calmaria do Banco (1 cafe): 300 de escudo para o aluno.
 class CalmariaDoBanco : public ProfPaulo {
 public:
     CalmariaDoBanco();
@@ -105,6 +116,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Pausa pro Joguinho (de graca): +1 cafe e compra 1 carta.
 class PausaProJoguinho : public ProfPaulo {
 public:
     PausaProJoguinho();
@@ -116,6 +128,7 @@ public:
 // So aparecem como RECOMPENSA depois de vencer um chefe.
 // Sobrescrevem ehLendaria() -> moldura dourada.
 
+// Ponteiro Selvagem (2 cafes): dano aleatorio entre 100 e 900.
 class PonteiroSelvagem : public ProfManzano {
 public:
     PonteiroSelvagem();
@@ -124,6 +137,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Palestra de 3 Horas (3 cafes): atordoa o chefe por 2 turnos.
 class PalestraDe3Horas : public ProfAvelino {
 public:
     PalestraDe3Horas();
@@ -132,6 +146,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Acesso Total (3 cafes): 200 de dano e BIOS corrompida: 250 por turno durante 3 turnos.
 class AcessoTotal : public ProfJosivan {
 public:
     AcessoTotal();
@@ -140,6 +155,7 @@ public:
     std::string aplicarEfeito(Jogador& aluno, Jogador& inimigo) override;
 };
 
+// Encapsulamento (2 cafes): 500 de escudo e cura 200 do aluno.
 class Encapsulamento : public ProfPaulo {
 public:
     Encapsulamento();
@@ -152,6 +168,7 @@ public:
 // Os chefes colocam Avisos no seu baralho. Ela herda DIRETO
 // de Carta (nao e de nenhum professor) e sobrescreve ehMaldicao().
 
+// Aviso (1 cafe, maldicao): nao faz nada e sai do baralho quando e jogada.
 class Aviso : public Carta {
 public:
     Aviso();
@@ -167,9 +184,10 @@ public:
 const int CARTAS_COMUNS = 12;
 const int CARTAS_TOTAL = 16;
 
+// Fabrica de cartas: recebe um numero (0 a 11 comuns, 12 a 15 lendarias) e
+// devolve a carta como ponteiro para a classe base Carta.
 std::unique_ptr<Carta> criarCarta(int id);
 
-// Baralho inicial: 2 copias de cada carta comum (24 cartas).
-// O vector guarda ponteiros para a CLASSE BASE (Carta), mas cada
-// elemento e, na verdade, uma carta concreta diferente.
+// Baralho inicial: 2 copias de cada uma das 12 cartas comuns (24 cartas).
+// O vector guarda ponteiros para Carta, mas cada um aponta para uma carta diferente.
 std::vector<std::unique_ptr<Carta>> criarBaralhoInicial();

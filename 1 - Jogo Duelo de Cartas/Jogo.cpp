@@ -33,21 +33,27 @@ const Rectangle BOTAO_MENU = {650, 430, 240, 50};
 // ---------------------------------------------------------
 // Pequenos utilitarios de interface
 // ---------------------------------------------------------
+// Escreve um texto centralizado (diminui a fonte se nao couber).
 void textoCentro(const std::string& texto, int y, int fonte, Color cor, int centroX = LARGURA_TELA / 2,
                  int larguraMax = LARGURA_TELA - 40) {
     fonte = Pixel::fonteQueCabe(texto, fonte, larguraMax);
     DrawText(texto.c_str(), centroX - MeasureText(texto.c_str(), fonte) / 2, y, fonte, cor);
 }
 
+// Verdadeiro se o mouse esta em cima do retangulo.
 bool mouseEm(Rectangle r) { return CheckCollisionPointRec(GetMousePosition(), r); }
+
+// Verdadeiro se clicou com o botao esquerdo dentro do retangulo.
 bool clicouEm(Rectangle r) { return IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && mouseEm(r); }
 
+// Desenha um botao (fica amarelo com o mouse em cima).
 void desenharBotao(Rectangle r, const char* texto, Color borda) {
     bool emCima = mouseEm(r);
     Pixel::desenharPainel(r, emCima ? Color{70, 60, 100, 255} : Pixel::PAINEL, emCima ? Pixel::AMARELO : borda, 4);
     textoCentro(texto, (int)(r.y + r.height / 2 - 10), 20, WHITE, (int)(r.x + r.width / 2));
 }
 
+// Construtor: sorteia a posicao das 110 estrelas do fundo.
 Jogo::Jogo() {
     for (int i = 0; i < 110; i++) {
         estrelas.push_back({(float)GetRandomValue(0, LARGURA_TELA / 4) * 4,
@@ -55,20 +61,26 @@ Jogo::Jogo() {
     }
 }
 
+// Verdadeiro quando o jogador clicou em SAIR (o main fecha o jogo).
 bool Jogo::querSair() const { return sair; }
 
 // ===================================================== ATUALIZACAO
+// Roda 60 vezes por segundo: le o mouse e o teclado e aplica as regras.
+// O switch faz uma coisa diferente para cada tela (Estado).
 void Jogo::atualizar() {
+    // dt = quanto tempo passou desde o ultimo quadro (em segundos)
     float dt = GetFrameTime();
     efeitos.atualizar(dt);
     if (cronometroDanoChefe > 0) cronometroDanoChefe -= dt;
 
+    // Teclas que valem em qualquer tela: F1 liga o Raio-X e M tira o som
     if (IsKeyPressed(KEY_F1)) {
         raioX = !raioX;
         sons.tocar(Sons::Clique);
     }
     if (IsKeyPressed(KEY_M)) sons.alternarMudo();
 
+    // Cada tela (Estado) tem as suas regras
     switch (estado) {
         case Estado::Titulo:
             if (clicouEm(BOTAO_JOGAR) || IsKeyPressed(KEY_ENTER)) { sons.tocar(Sons::Clique); novaPartida(); }
@@ -94,6 +106,7 @@ void Jogo::atualizar() {
             atualizarTurnoAluno();
             break;
 
+        // Espera um pouco (cronometro) para o jogador ver, e entao o chefe age
         case Estado::TurnoInimigo:
             cronometro -= dt;
             if (cronometro <= 0) executarTurnoChefe();
@@ -124,8 +137,11 @@ void Jogo::atualizar() {
 }
 
 // ===================================================== DESENHO
+// Roda 60 vezes por segundo, depois do atualizar(): apaga a tela e desenha tudo de novo.
 void Jogo::desenhar() {
+    // Tudo que e desenhado fica entre BeginDrawing() e EndDrawing()
     BeginDrawing();
+    // Apaga o quadro anterior pintando o fundo
     ClearBackground(Pixel::FUNDO);
     if (estado == Estado::Titulo) desenharTitulo();
     else if (estado == Estado::ComoJogar) desenharComoJogar();
@@ -134,6 +150,7 @@ void Jogo::desenhar() {
 }
 
 // ===================================================== FLUXO DA PARTIDA
+// Comeca uma partida do zero: vida cheia, baralho inicial, sem reliquias, etapa 1.
 void Jogo::novaPartida() {
     aluno = Jogador("ALUNO", LP_ALUNO);
     baralho = Baralho(criarBaralhoInicial());
@@ -147,6 +164,7 @@ void Jogo::novaPartida() {
     iniciarEtapa();
 }
 
+// Prepara a luta da etapa atual: cria o chefe, arruma o baralho e mostra a fala do chefe.
 void Jogo::iniciarEtapa() {
     chefe = criarChefe(etapa);
     baralho.removerMaldicoes();
@@ -161,8 +179,10 @@ void Jogo::iniciarEtapa() {
     estado = Estado::IntroChefe;
 }
 
+// Comeca a luta (depois da fala do chefe): ativa as reliquias de comeco de luta.
 void Jogo::comecarLuta() {
     linhaReliquia = 0;
+    // Cada reliquia age (polimorfismo: cada uma tem o seu aoIniciarLuta)
     for (auto& r : reliquias) {
         Reliquia& rel = *r;
         std::string msg = rel.aoIniciarLuta(aluno);  // POLIMORFISMO (reliquia)
@@ -175,16 +195,21 @@ void Jogo::comecarLuta() {
     iniciarTurnoAluno();
 }
 
+// Comeco do turno do aluno: recebe 3 cafes (menos os roubados), compra ate 5
+// cartas, as reliquias agem e o chefe planeja o proximo ataque.
 void Jogo::iniciarTurnoAluno() {
     turno++;
     totalTurnos++;
 
+    // 1) Cafe do turno: 3, menos os cafes roubados pelo Vazamento de Memoria
     int bloqueado = aluno.consumirCafeBloqueado();
     aluno.definirCafe(std::max(0, CAFE_POR_TURNO - bloqueado));
     if (bloqueado > 0) efeitos.texto(TextFormat("-%d CAFE (vazamento!)", bloqueado), {130, 270}, Pixel::CAFE);
 
+    // 2) Compra cartas ate ficar com 5 na mao
     baralho.comprarAte(TAMANHO_MAO);
 
+    // 3) Cada reliquia age (polimorfismo: cada uma tem o seu aoIniciarTurno)
     for (auto& r : reliquias) {
         Reliquia& rel = *r;
         std::string msg = rel.aoIniciarTurno(aluno, turno);  // POLIMORFISMO (reliquia)
@@ -193,12 +218,15 @@ void Jogo::iniciarTurnoAluno() {
             textoReliquia(msg);
         }
     }
+    // Compra as cartas extras que as reliquias pediram
     baralho.comprar(aluno.consumirComprasPendentes());
     linhaReliquia = 0;
 
+    // 4) O chefe planeja o ataque (aparece na caixa PROXIMA ACAO)
     Inimigo& c = *chefe;
     std::string evento = c.iniciarTurno();  // POLIMORFISMO (chefe planeja)
     registrarRaioX(nomeDaClasse(typeid(c)) + "::planejar()");
+    // Evento especial (Prova Final entrando na fase 2): som, tremor e explosao
     if (!evento.empty()) {
         mensagem = evento;
         sons.tocar(Sons::Fase2);
@@ -208,7 +236,10 @@ void Jogo::iniciarTurnoAluno() {
     estado = Estado::TurnoAluno;
 }
 
+// Turno do aluno: ve qual carta esta embaixo do mouse e trata os cliques
+// (jogar carta, FIM DE TURNO ou ESPACO, e F9 para vencer o chefe na demonstracao).
 void Jogo::atualizarTurnoAluno() {
+    // Arruma as cartas na tela e ve qual esta embaixo do mouse
     organizarMao();
     destaque = cartaSobMouse();
     bool clicou = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -223,6 +254,8 @@ void Jogo::atualizarTurnoAluno() {
         return;
     }
 
+    // Clicou numa carta = joga a carta.
+    // Clicou em FIM DE TURNO (ou apertou ESPACO) = passa a vez para o chefe.
     if (clicou && destaque >= 0) {
         jogarCarta(destaque);
     } else if ((clicou && mouseEm(BOTAO_FIM_TURNO)) || IsKeyPressed(KEY_SPACE)) {
@@ -234,8 +267,12 @@ void Jogo::atualizarTurnoAluno() {
     }
 }
 
+// Joga a carta clicada: paga o cafe, aplica o efeito (polimorfismo), manda a
+// carta para o descarte e dispara as animacoes e os sons.
 void Jogo::jogarCarta(int indice) {
+    // Referencia para a CLASSE BASE: pode ser qualquer uma das 17 cartas
     Carta& carta = *baralho.getMao()[indice];
+    // 1) Paga o custo. Sem cafe suficiente: mensagem de erro, som e um tremor pequeno
     if (!aluno.gastarCafe(carta.getCusto())) {
         mensagem = TextFormat("Cafe insuficiente! '%s' custa %d cafe(s). Clique em FIM DE TURNO.",
                          carta.getNome().c_str(), carta.getCusto());
@@ -244,6 +281,8 @@ void Jogo::jogarCarta(int indice) {
         return;
     }
 
+    // 2) Guarda os numeros de antes e copia os dados da carta para a animacao
+    // (copia porque a carta vai sair da mao)
     Retrato antes = tirarRetrato();
     Rectangle origem = carta.getHitbox();
     origem.y -= SUBIDA_DESTAQUE;
@@ -253,38 +292,48 @@ void Jogo::jogarCarta(int indice) {
 
     // >>> CHAMADA POLIMORFICA: cada carta executa o SEU efeito <<<
     mensagem = carta.aplicarEfeito(aluno, *chefe);
+    // Anota a chamada no painel do Raio-X (typeid descobre a classe real)
     registrarRaioX(nomeDaClasse(typeid(carta)) + "::aplicarEfeito()");
     totalCartasJogadas++;
 
+    // 3) A carta vai para o descarte (ou some, se for Aviso) e compra as cartas pedidas
     if (maldicao) baralho.exaurirDaMao(indice);  // Aviso some de vez
     else baralho.descartarDaMao(indice);
     destaque = -1;
     baralho.comprar(aluno.consumirComprasPendentes());
 
+    // 4) A carta voa ate o chefe se mexeu nele; senao voa ate o aluno (cura, escudo...)
     bool afetouChefe = chefe->getLP() != antes.lpChefe || chefe->estaAtordoado() != antes.atordoado ||
                        chefe->getCorrupcaoTurnos() != antes.corrupcao ||
                        chefe->getReducaoPendente() != antes.preguica;
     efeitos.cartaVoando(icone, cor, origem, afetouChefe ? CENTRO_CHEFE : CENTRO_ALUNO);
     sons.tocar(Sons::JogarCarta);
+    // 5) Numeros, particulas, tremor e sons de acordo com o que mudou
     reagir(antes, cor);
 
+    // 6) Alguem morreu?
     if (!chefe->estaVivo()) chefeDerrotado();
     else if (!aluno.estaVivo()) derrota();
 }
 
+// Turno do chefe: ele age e depois o jogo ve se alguem morreu.
 void Jogo::executarTurnoChefe() {
     Retrato antes = tirarRetrato();
     Inimigo& c = *chefe;
+    // O chefe age (polimorfismo: cada chefe ataca do seu jeito)
     mensagem = c.jogarTurno(aluno, baralho);
     if (antes.atordoado) registrarRaioX("Inimigo::jogarTurno() -> atordoado!");
     else if (c.estaVivo()) registrarRaioX(nomeDaClasse(typeid(c)) + "::executarAcao()");
+    // Mesma reacao das cartas: mostra o dano, treme a tela, pisca vermelho...
     reagir(antes, Pixel::ROXO);
 
+    // Se ninguem morreu, volta a vez do aluno
     if (!c.estaVivo()) chefeDerrotado();
     else if (!aluno.estaVivo()) derrota();
     else iniciarTurnoAluno();
 }
 
+// Chefe com vida 0: comeca a animacao de morte (explosao, tremor e som).
 void Jogo::chefeDerrotado() {
     estado = Estado::ChefeDerrotado;
     cronometro = DURACAO_MORTE_CHEFE;
@@ -295,6 +344,7 @@ void Jogo::chefeDerrotado() {
     sons.tocar(Sons::ChefeDerrotado);
 }
 
+// Aluno com vida 0: vai para a tela de derrota.
 void Jogo::derrota() {
     estado = Estado::Derrota;
     destaque = -1;
@@ -302,7 +352,10 @@ void Jogo::derrota() {
     sons.tocar(Sons::Derrota);
 }
 
+// Depois de vencer um chefe: cura o aluno, da uma reliquia nova e sorteia
+// 3 cartas para a recompensa. Se era o ultimo chefe, mostra a vitoria.
 void Jogo::fimDaEtapa() {
+    // Era o ultimo chefe: vitoria!
     if (etapa == TOTAL_ETAPAS - 1) {
         estado = Estado::VitoriaFinal;
         sons.tocar(Sons::VitoriaFinal);
@@ -310,8 +363,10 @@ void Jogo::fimDaEtapa() {
         return;
     }
 
+    // "Intervalo do cafe": cura 600 de vida
     curaDoIntervalo = aluno.alterarLP(CURA_ENTRE_ETAPAS);
 
+    // Sorteia uma reliquia que o aluno ainda nao tem
     reliquiaNova = nullptr;
     if (!reliquiasRestantes.empty()) {
         int k = GetRandomValue(0, (int)reliquiasRestantes.size() - 1);
@@ -334,6 +389,7 @@ void Jogo::fimDaEtapa() {
     sons.tocar(Sons::Recompensa);
 }
 
+// Tela de recompensa: clicar numa carta coloca ela no baralho; PULAR nao pega nenhuma.
 void Jogo::atualizarRecompensa() {
     posicionarOpcoes();
     destaqueRecompensa = -1;
@@ -347,6 +403,7 @@ void Jogo::atualizarRecompensa() {
 
     if (destaqueRecompensa >= 0) {
         sons.tocar(Sons::Cura);
+        // A carta escolhida vai para o baralho (std::move: o unique_ptr muda de dono)
         baralho.adicionarNaCompra(std::move(opcoesRecompensa[destaqueRecompensa]));
         proximaEtapa();
     } else if (mouseEm(BOTAO_PULAR)) {
@@ -355,6 +412,7 @@ void Jogo::atualizarRecompensa() {
     }
 }
 
+// Passa para o proximo chefe.
 void Jogo::proximaEtapa() {
     opcoesRecompensa.clear();
     etapa++;
@@ -362,17 +420,21 @@ void Jogo::proximaEtapa() {
 }
 
 // ===================================================== REACOES (efeitos + sons)
+// Tira uma "foto" dos numeros (vida, escudo, efeitos) antes de uma acao.
 Retrato Jogo::tirarRetrato() const {
     return {aluno.getLP(), chefe->getLP(), aluno.getEscudo(), chefe->getReducaoPendente(),
             chefe->getCorrupcaoTurnos(), chefe->estaAtordoado()};
 }
 
-// Compara antes x depois e dispara numeros, particulas, tremor e sons
+// Compara a foto de antes com o estado de agora e dispara os efeitos certos:
+// numero de dano, particulas, tremor de tela, clarao vermelho e sons.
 void Jogo::reagir(const Retrato& antes, Color corDoGolpe) {
+    // Diferenca entre agora e antes (negativo = perdeu, positivo = ganhou)
     int dChefe = chefe->getLP() - antes.lpChefe;
     int dAluno = aluno.getLP() - antes.lpAluno;
     int dEscudo = aluno.getEscudo() - antes.escudo;
 
+    // Chefe levou dano: numero vermelho, explosao, tremor e o chefe pisca branco
     if (dChefe < 0) {
         efeitos.texto(TextFormat("%d", dChefe), {CENTRO_CHEFE.x + GetRandomValue(-40, 40), 110}, RED);
         efeitos.explosao(CENTRO_CHEFE, corDoGolpe, 12 + std::min(30, -dChefe / 20));
@@ -380,21 +442,25 @@ void Jogo::reagir(const Retrato& antes, Color corDoGolpe) {
         cronometroDanoChefe = 0.35f;
         sons.tocar(Sons::DanoChefe);
     }
+    // Aluno levou dano: tremor forte, clarao vermelho e som grave
     if (dAluno < 0) {
         efeitos.texto(TextFormat("%d LP", dAluno), {60, 140}, RED);
         efeitos.tremer(10);
         efeitos.piscarVermelho(0.3f);
         sons.tocar(Sons::DanoAluno);
     } else if (dAluno > 0) {
+        // Aluno curou: numero verde e brilho subindo
         efeitos.texto(TextFormat("+%d LP", dAluno), {60, 140}, GREEN);
         efeitos.brilhoSubindo({20, 30, 400, 30}, GREEN, 25);
         sons.tocar(Sons::Cura);
     }
+    // Ganhou escudo: numero azul e brilho azul
     if (dEscudo > 0) {
         efeitos.texto(TextFormat("+%d ESCUDO", dEscudo), {60, 170}, Pixel::AZUL);
         efeitos.brilhoSubindo({20, 30, 400, 30}, Pixel::AZUL, 25);
         sons.tocar(Sons::Escudo);
     }
+    // Efeitos novos no chefe: atordoado, BIOS corrompida ou preguica
     if (!antes.atordoado && chefe->estaAtordoado()) {
         efeitos.texto("ATORDOADO!", {CENTRO_CHEFE.x - 60, 190}, Pixel::AMARELO);
         sons.tocar(Sons::Atordoar);
@@ -407,27 +473,32 @@ void Jogo::reagir(const Retrato& antes, Color corDoGolpe) {
     }
 }
 
+// Mostra o texto de uma reliquia na tela (um embaixo do outro).
 void Jogo::textoReliquia(const std::string& msg) {
     efeitos.texto(msg, {900, 170.0f + 26 * linhaReliquia++}, Pixel::AMARELO);
 }
 
+// Guarda as 3 ultimas chamadas de metodos virtuais para o painel do Raio-X.
 void Jogo::registrarRaioX(const std::string& chamada) {
     chamadasRaioX.push_back(chamada);
     if (chamadasRaioX.size() > 3) chamadasRaioX.erase(chamadasRaioX.begin());
 }
 
 // ===================================================== MAO
+// Calcula a posicao de cada carta da mao para elas ficarem centralizadas.
 void Jogo::organizarMao() {
     const auto& mao = baralho.getMao();
     size_t n = mao.size();
     if (n == 0) return;
+    // Distancia entre as cartas: se forem muitas, elas se sobrepoem para caber
     float passo = n > 1 ? std::min(Carta::LARGURA + 12, (MAO_LARGURA - Carta::LARGURA) / (n - 1)) : 0;
     float larguraTotal = Carta::LARGURA + passo * (n - 1);
     float x0 = MAO_X + (MAO_LARGURA - larguraTotal) / 2;
     for (size_t i = 0; i < n; i++) mao[i]->setPosicao(x0 + passo * i, MAO_Y);
 }
 
-// A carta de cima ganha (por isso o laco vai de tras pra frente)
+// Descobre qual carta da mao esta embaixo do mouse (-1 = nenhuma).
+// O laco vai de tras pra frente porque a carta de cima tem prioridade.
 int Jogo::cartaSobMouse() const {
     const auto& mao = baralho.getMao();
     for (int i = (int)mao.size() - 1; i >= 0; i--) {
@@ -438,6 +509,7 @@ int Jogo::cartaSobMouse() const {
     return -1;
 }
 
+// Posiciona as 3 cartas da tela de recompensa.
 void Jogo::posicionarOpcoes() {
     for (size_t k = 0; k < opcoesRecompensa.size(); k++) {
         opcoesRecompensa[k]->setPosicao(300 + k * 240.0f, 236);
@@ -445,6 +517,7 @@ void Jogo::posicionarOpcoes() {
 }
 
 // ===================================================== TELAS
+// Desenha o ceu estrelado do fundo (algumas estrelas piscam).
 void Jogo::desenharEstrelas() const {
     for (size_t i = 0; i < estrelas.size(); i++) {
         bool brilha = ((int)(GetTime() * 2) + (int)i) % 9 == 0;
@@ -453,6 +526,7 @@ void Jogo::desenharEstrelas() const {
     }
 }
 
+// Tela de titulo: nome do jogo, o Bug animado e os botoes.
 void Jogo::desenharTitulo() {
     desenharEstrelas();
     textoCentro("DUELO DE CARTAS", 54 + 6, 80, Color{70, 30, 100, 255});
@@ -487,6 +561,7 @@ void Jogo::desenharTitulo() {
     textoCentro("Trabalho de POO em C++ com Raylib - IFSP Campos do Jordao", 660, 10, Pixel::CINZA);
 }
 
+// Tela de instrucoes (como jogar).
 void Jogo::desenharComoJogar() {
     desenharEstrelas();
     Pixel::desenharPainel({120, 30, 1040, 650}, Pixel::PAINEL, Pixel::BORDA, 6);
@@ -513,9 +588,12 @@ void Jogo::desenharComoJogar() {
     desenharBotao(BOTAO_VOLTAR, "VOLTAR", Pixel::BORDA);
 }
 
+// Desenha a tela da luta. Tudo que treme fica entre BeginMode2D e EndMode2D,
+// com uma Camera2D que se mexe um pouco por causa do tremor.
 void Jogo::desenharLuta() {
     if (estado != Estado::TurnoAluno) organizarMao();
 
+    // Camera 2D que se mexe um pouco a cada quadro = tela tremendo
     Camera2D camera = {};
     camera.offset = efeitos.deslocamentoTremor();
     camera.zoom = 1.0f;
@@ -533,6 +611,7 @@ void Jogo::desenharLuta() {
     desenharReliquias();
     EndMode2D();
 
+    // Fora da camera (nao tremem): clarao vermelho, Raio-X e as telas por cima da luta
     efeitos.desenharClarao();
     if (raioX) desenharPainelRaioX();
 
@@ -544,10 +623,12 @@ void Jogo::desenharLuta() {
         default: break;
     }
 
+    // Particulas e textos por ultimo, para ficarem na frente de tudo
     efeitos.desenhar();
     desenharDicaReliquia();
 }
 
+// Barra de cima: vida do aluno, etapa e turno, e vida do chefe.
 void Jogo::desenharHeader() const {
     Pixel::desenharPainel({4, 4, LARGURA_TELA - 8.0f, 64}, Pixel::PAINEL, Pixel::BORDA);
     textoCentro(TextFormat("ETAPA %d/%d", etapa + 1, TOTAL_ETAPAS), 14, 20, Pixel::AMARELO);
@@ -563,12 +644,14 @@ void Jogo::desenharHeader() const {
     Pixel::desenharBarraVida(LARGURA_TELA - 420, 40, 400, chefe->getLP(), chefe->getLPMaximo(), RED);
 }
 
+// Desenha o chefe animado e os sinais dos efeitos nele (BIOS roxa, estrelinhas, Zzz).
 void Jogo::desenharChefe() const {
     const int escala = 10, largura = 16 * escala;
     int x = (LARGURA_TELA - largura) / 2;
     int y = 80;
     double t = GetTime();
 
+    // Levou dano agora ha pouco: fica branco e treme um pouco
     Color tinta = cronometroDanoChefe > 0 ? WHITE : BLANK;
     if (cronometroDanoChefe > 0) x += GetRandomValue(-1, 1) * escala / 2;
     if (estado == Estado::ChefeDerrotado) {  // pisca, afunda e some
@@ -580,6 +663,7 @@ void Jogo::desenharChefe() const {
 
     if (!morto || estado == Estado::ChefeDerrotado) {
         DrawRectangle(x + 20, 80 + 12 * escala + 2, largura - 40, 6, Pixel::ESCURO);
+        // Animacao: a cada 0,4 s troca o quadro do desenho (0, 1, 0, 1...)
         Pixel::desenharFigura(chefe->getFigura((int)(t / 0.4)), x, y, escala, tinta);
     }
     if (morto) return;
@@ -613,6 +697,7 @@ void Jogo::desenharChefe() const {
     }
 }
 
+// Caixa PROXIMA ACAO: mostra o que o chefe vai fazer no turno dele.
 void Jogo::desenharIntencao() const {
     if (estado != Estado::TurnoAluno && estado != Estado::TurnoInimigo) return;
     const Intencao& in = chefe->getIntencao();
@@ -637,6 +722,7 @@ void Jogo::desenharIntencao() const {
                                  Pixel::CINZA, 12);
 }
 
+// Lista os efeitos ativos no chefe (atordoado, BIOS corrompida e preguica).
 void Jogo::desenharStatusChefe() const {
     if (estado == Estado::ChefeDerrotado || estado == Estado::Recompensa || estado == Estado::VitoriaFinal) return;
     int sy = 100;
@@ -654,12 +740,14 @@ void Jogo::desenharStatusChefe() const {
     }
 }
 
+// Caixa de mensagens no meio da tela (o que acabou de acontecer).
 void Jogo::desenharCaixaDialogo() const {
     Rectangle caixa = {MAO_X, 222, MAO_LARGURA, 66};
     Pixel::desenharPainel(caixa, Pixel::ESCURO, Pixel::BORDA);
     Pixel::desenharTextoQuebrado(mensagem, (int)caixa.x + 18, 234, (int)caixa.width - 40, 20, WHITE, 24);
 }
 
+// Linha do meio: xicaras de cafe, de quem e a vez e o botao FIM DE TURNO.
 void Jogo::desenharLinhaDeTurno() const {
     DrawText("CAFE", (int)MAO_X, 308, 20, Pixel::BORDA);
     int total = std::max(aluno.getCafe(), CAFE_POR_TURNO);
@@ -678,6 +766,7 @@ void Jogo::desenharLinhaDeTurno() const {
     }
 }
 
+// Desenha uma pilha de cartas (compra ou descarte) com a quantidade embaixo.
 void Jogo::desenharPilha(Rectangle r, size_t quantidade, const char* rotulo, bool virada) const {
     if (quantidade == 0) {
         Pixel::desenharPainel(r, Pixel::FUNDO, Color{60, 54, 80, 255}, 4);
@@ -694,6 +783,7 @@ void Jogo::desenharPilha(Rectangle r, size_t quantidade, const char* rotulo, boo
                 (int)(r.x + r.width / 2));
 }
 
+// Desenha as cartas da mao; a carta com o mouse em cima sobe e e desenhada por ultimo.
 void Jogo::desenharMao() {
     const auto& mao = baralho.getMao();
     for (int i = 0; i < (int)mao.size(); i++) {
@@ -701,6 +791,7 @@ void Jogo::desenharMao() {
         mao[i]->desenhar(false, aluno.getCafe() >= mao[i]->getCusto());
         if (raioX) desenharRaioXCarta(*mao[i]);
     }
+    // A carta destacada sobe um pouco e e desenhada por ultimo (fica na frente)
     if (destaque >= 0 && destaque < (int)mao.size()) {
         Carta& c = *mao[destaque];
         Rectangle r = c.getHitbox();
@@ -711,7 +802,7 @@ void Jogo::desenharMao() {
     }
 }
 
-// Etiqueta do Raio-X em cima da carta: classe real + classes-mae
+// Raio-X: etiqueta em cima da carta com a classe real e as classes mae.
 void Jogo::desenharRaioXCarta(const Carta& c) const {
     Rectangle r = c.getHitbox();
     DrawRectangle((int)r.x + 6, (int)r.y - 30, (int)r.width - 12, 28, Fade(BLACK, 0.85f));
@@ -720,8 +811,10 @@ void Jogo::desenharRaioXCarta(const Carta& c) const {
     DrawText((": " + c.getClasseMae()).c_str(), (int)r.x + 12, (int)r.y - 14, 10, LIGHTGRAY);
 }
 
+// Posicao do icone da reliquia numero i (canto de cima, a esquerda).
 Rectangle Jogo::retanguloReliquia(int i) const { return {20.0f + i * 34, 76, 30, 30}; }
 
+// Desenha os icones das reliquias que o aluno ja ganhou.
 void Jogo::desenharReliquias() const {
     for (int i = 0; i < (int)reliquias.size(); i++) {
         Rectangle r = retanguloReliquia(i);
@@ -730,6 +823,7 @@ void Jogo::desenharReliquias() const {
     }
 }
 
+// Com o mouse em cima de uma reliquia, mostra o nome e o efeito dela.
 void Jogo::desenharDicaReliquia() const {
     for (int i = 0; i < (int)reliquias.size(); i++) {
         if (!mouseEm(retanguloReliquia(i))) continue;
@@ -742,6 +836,7 @@ void Jogo::desenharDicaReliquia() const {
     }
 }
 
+// Painel do Raio-X (F1): classes reais do aluno e do chefe e as ultimas chamadas virtuais.
 void Jogo::desenharPainelRaioX() const {
     Rectangle p = PAINEL_RAIO_X;
     Pixel::desenharPainel(p, Color{8, 6, 16, 255}, Pixel::AMARELO, 3);
@@ -756,6 +851,7 @@ void Jogo::desenharPainelRaioX() const {
     }
 }
 
+// Tela de apresentacao do chefe (nome e fala) antes da luta.
 void Jogo::desenharIntroChefe() const {
     DrawRectangle(0, 216, LARGURA_TELA, ALTURA_TELA - 216, Fade(Pixel::FUNDO, 0.88f));
     Rectangle p = {290, 236, 700, 240};
@@ -766,6 +862,7 @@ void Jogo::desenharIntroChefe() const {
     if (((int)(GetTime() * 2)) % 2 == 0) textoCentro("CLIQUE PARA COMECAR", 432, 20, Pixel::AMARELO);
 }
 
+// Tela depois de vencer um chefe: cura, reliquia nova e 3 cartas para escolher.
 void Jogo::desenharRecompensa() {
     DrawRectangle(0, 0, LARGURA_TELA, ALTURA_TELA, Fade(Pixel::FUNDO, 0.93f));
     textoCentro(TextFormat("ETAPA %d/%d CONCLUIDA!", etapa + 1, TOTAL_ETAPAS), 30, 40, GREEN);
@@ -797,6 +894,7 @@ void Jogo::desenharRecompensa() {
     textoCentro(TextFormat("Seu baralho: %d cartas", (int)baralho.tamanhoTotal()), 660, 10, Pixel::CINZA);
 }
 
+// Tela de derrota, com os numeros da partida.
 void Jogo::desenharDerrota() const {
     DrawRectangle(0, 0, LARGURA_TELA, ALTURA_TELA, Fade(Pixel::FUNDO, 0.88f));
     Pixel::desenharPainel({340, 190, 600, 320}, Pixel::PAINEL, RED, 8);
@@ -812,6 +910,7 @@ void Jogo::desenharDerrota() const {
     textoCentro("ENTER: jogar de novo     ESC: menu", 490, 10, Pixel::CINZA);
 }
 
+// Tela de vitoria final, com confete e os numeros da partida.
 void Jogo::desenharVitoriaFinal() const {
     DrawRectangle(0, 0, LARGURA_TELA, ALTURA_TELA, Fade(Pixel::FUNDO, 0.82f));
     Pixel::desenharPainel({290, 150, 700, 370}, Pixel::PAINEL, GREEN, 8);

@@ -1,8 +1,12 @@
+// =========================================================
+// Pixel.cpp: funcoes de desenho em pixel-art (figuras feitas de texto,
+// paineis, barra de vida e texto com quebra de linha).
+// =========================================================
 #include "Pixel.h"
 
 namespace Pixel {
 
-// Converte um caractere da figura em cor ('.' = transparente)
+// Converte uma letra da figura em cor (R vermelho, K preto, '.' transparente...).
 Color corDoPixel(char c) {
     switch (c) {
         case 'K': return BLACK;
@@ -23,13 +27,14 @@ Color corDoPixel(char c) {
     }
 }
 
-// Desenha uma figura: cada caractere vira um bloco "escala x escala".
-// Se "tinta" for uma cor visivel, todos os pixels saem nessa cor
-// (ex.: branco quando o chefe leva dano).
+// Desenha uma figura feita de texto: cada letra vira um quadradinho colorido
+// de "escala x escala" pixels. Se "tinta" for visivel, pinta tudo dessa cor
+// (e assim que o chefe fica branco quando leva dano).
 void desenharFigura(const std::vector<std::string>& figura, int x, int y, int escala,
                     Color tinta) {
     for (size_t linha = 0; linha < figura.size(); linha++) {
         for (size_t col = 0; col < figura[linha].size(); col++) {
+            // Cada letra vira um quadradinho de escala x escala pixels; '.' e pulado
             Color cor = corDoPixel(figura[linha][col]);
             if (cor.a == 0) continue;
             if (tinta.a > 0) cor = tinta;
@@ -38,7 +43,7 @@ void desenharFigura(const std::vector<std::string>& figura, int x, int y, int es
     }
 }
 
-// Painel com cantos "em degrau", tipico de jogos 8/16-bit
+// Desenha um painel com os cantos "em degrau", como nos jogos antigos.
 void desenharPainel(Rectangle r, Color fundo, Color borda, int px) {
     int x = (int)r.x, y = (int)r.y, w = (int)r.width, h = (int)r.height;
     DrawRectangle(x + px, y, w - 2 * px, h, borda);
@@ -47,7 +52,7 @@ void desenharPainel(Rectangle r, Color fundo, Color borda, int px) {
     DrawRectangle(x + px, y + 2 * px, w - 2 * px, h - 4 * px, fundo);
 }
 
-// Barra de vida em blocos (segmentada)
+// Barra de vida feita de 25 blocos; os blocos cheios mostram a vida que resta.
 void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Color cor) {
     const int segmentos = 25, gap = 2, altura = 14;
     int larguraSeg = (largura - (segmentos - 1) * gap) / segmentos;
@@ -57,14 +62,14 @@ void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Color cor) 
     }
 }
 
-// A fonte padrao da Raylib e pixelada em 10px: so usamos 10, 20 e 40
-// para ficar nitido. Se nao couber em 20, cai para 10.
+// Escolhe o tamanho da fonte: se o texto nao cabe na largura, cai pela metade (20 -> 10).
 int fonteQueCabe(const std::string& texto, int fonte, int larguraMax) {
     while (fonte > 10 && MeasureText(texto.c_str(), fonte) > larguraMax) fonte /= 2;
     return fonte;
 }
 
-// Texto com quebra de linha automatica. Retorna quantas linhas usou.
+// Escreve um texto quebrando a linha quando passa da largura.
+// Devolve quantas linhas usou.
 int desenharTextoQuebrado(const std::string& texto, int x, int y, int larguraMax,
                           int tamanhoFonte, Color cor, int espacoLinha) {
     std::istringstream palavras(texto);
@@ -88,7 +93,7 @@ int desenharTextoQuebrado(const std::string& texto, int x, int y, int larguraMax
     return linhas;
 }
 
-// Xicara de cafe 8x8 (icone da energia)
+// Desenho da xicara de cafe (icone da energia).
 const std::vector<std::string>& figuraCafe() {
     static const std::vector<std::string> xicara = {
         ".W..W...",
