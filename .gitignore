@@ -10,8 +10,8 @@ CMakeLists.txt.user*
 .vscode/
 
 # A Raylib e usada pela versao estatica (libraylib.a); a DLL nao e necessaria
-raylib/lib/raylib.dll
-raylib/lib/libraylibdll.a
+**/raylib/lib/raylib.dll
+**/raylib/lib/libraylibdll.a
 
 # Arquivo temporario do gerador do relatorio
-docs/relatorio/_temporario.html
+**/relatorio/_temporario.html

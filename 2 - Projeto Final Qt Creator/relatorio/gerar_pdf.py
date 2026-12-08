@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
-RAIZ = os.path.abspath(os.path.join(PASTA, "..", ".."))
+RAIZ = os.path.abspath(os.path.join(PASTA, ".."))  # pasta "2 - Projeto Final Qt Creator"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PDF_FINAL = os.path.join(RAIZ, "Projeto Final - Qt Creator.pdf")
 PERFIL = os.path.join(os.environ.get("TEMP", PASTA), "chrome-relatorio")
