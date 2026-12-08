@@ -1,6 +1,6 @@
 // =========================================================
 // IFSP Duelo de Cartas
-// C++17 + Raylib — trabalho de POO (Abstracao, Heranca,
+// C++23 + Raylib — trabalho de POO (Abstracao, Heranca,
 // Polimorfismo e Encapsulamento). Jogo de cartas 2D em pixel-art,
 // desenhado e "tocado" so com codigo (sem imagens nem audios).
 // =========================================================
@@ -393,7 +393,7 @@ private:
         while (ids.size() < 3) {
             int id = GetRandomValue(1, 100) <= CHANCE_LENDARIA ? GetRandomValue(CARTAS_COMUNS, CARTAS_TOTAL - 1)
                                                                : GetRandomValue(0, CARTAS_COMUNS - 1);
-            if (std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
+            if (!std::ranges::contains(ids, id)) ids.push_back(id);  // C++23: "a lista ja contem?"
         }
         opcoesRecompensa.clear();
         for (int id : ids) opcoesRecompensa.push_back(criarCarta(id));

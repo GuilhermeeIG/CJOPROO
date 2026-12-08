@@ -20,7 +20,7 @@ private:
     std::vector<std::unique_ptr<Carta>> descarte;
     std::mt19937 rng;
 
-    void embaralhar() { std::shuffle(pilhaCompra.begin(), pilhaCompra.end(), rng); }
+    void embaralhar() { std::ranges::shuffle(pilhaCompra, rng); }  // ranges (C++20): passa o vector inteiro
 
 public:
     static constexpr size_t MAO_MAXIMA = 8;
@@ -72,7 +72,7 @@ public:
     void removerMaldicoes() {
         auto ehMaldicao = [](const std::unique_ptr<Carta>& c) { return c->ehMaldicao(); };
         for (auto* pilha : {&pilhaCompra, &mao, &descarte}) {
-            pilha->erase(std::remove_if(pilha->begin(), pilha->end(), ehMaldicao), pilha->end());
+            std::erase_if(*pilha, ehMaldicao);  // C++20
         }
     }
 

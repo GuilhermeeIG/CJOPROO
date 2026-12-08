@@ -102,22 +102,17 @@ public:
             p.pos.y += p.vel.y * dt;
             p.vida -= dt;
         }
-        particulas.erase(std::remove_if(particulas.begin(), particulas.end(),
-                                        [](const Particula& p) { return p.vida <= 0; }),
-                         particulas.end());
+        // std::erase_if (C++20): apaga da lista os efeitos que ja acabaram
+        std::erase_if(particulas, [](const Particula& p) { return p.vida <= 0; });
 
         for (auto& t : textos) {
             t.pos.y -= 40 * dt;
             t.vida -= dt;
         }
-        textos.erase(std::remove_if(textos.begin(), textos.end(),
-                                    [](const TextoFlutuante& t) { return t.vida <= 0; }),
-                     textos.end());
+        std::erase_if(textos, [](const TextoFlutuante& t) { return t.vida <= 0; });
 
         for (auto& c : cartas) c.progresso += dt / 0.35f;
-        cartas.erase(std::remove_if(cartas.begin(), cartas.end(),
-                                    [](const CartaVoando& c) { return c.progresso >= 1; }),
-                     cartas.end());
+        std::erase_if(cartas, [](const CartaVoando& c) { return c.progresso >= 1; });
 
         tremor = std::max(0.0f, tremor - 40 * dt);
         clarao = std::max(0.0f, clarao - dt);

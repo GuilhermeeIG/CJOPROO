@@ -7,7 +7,7 @@ O repositório tem duas pastas:
 
 | Pasta | O que tem |
 |---|---|
-| [`1 - Jogo Duelo de Cartas`](1%20-%20Jogo%20Duelo%20de%20Cartas/) | O jogo **IFSP Duelo de Cartas** em C++17 + Raylib 5.5: código-fonte, `CMakeLists.txt` para abrir no Qt Creator, `build.bat` e a biblioteca Raylib |
+| [`1 - Jogo Duelo de Cartas`](1%20-%20Jogo%20Duelo%20de%20Cartas/) | O jogo **IFSP Duelo de Cartas** em C++23 + Raylib 5.5: código-fonte, `CMakeLists.txt` para abrir no Qt Creator, `build.bat` e a biblioteca Raylib |
 | [`2 - Projeto Final Qt Creator`](2%20-%20Projeto%20Final%20Qt%20Creator/) | O trabalho do Qt Creator: o relatório **`Projeto Final - Qt Creator.pdf`** (normas da ABNT), as capturas de tela e a fonte do relatório |
 
 ## Como abrir o jogo no Qt Creator

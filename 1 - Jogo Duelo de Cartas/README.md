@@ -1,6 +1,6 @@
 # IFSP Duelo de Cartas
 
-Jogo de cartas por turnos em **C++17 + Raylib 5.5**, visual **2D em pixel-art** desenhado só com código
+Jogo de cartas por turnos em **C++23 + Raylib 5.5**, visual **2D em pixel-art** desenhado só com código
 (nenhuma imagem nem áudio externo), feito para mostrar os 4 pilares da Programação Orientada a Objetos.
 
 ## Como rodar
@@ -81,7 +81,7 @@ apenas para facilitar a compilação.
 ## Compilar na mão (g++ / MinGW)
 
 ```bat
-g++ main.cpp -o DueloDeCartas.exe -std=c++17 -O2 -Wall -Wextra -Iraylib/include -Lraylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -static -static-libgcc -static-libstdc++ -mwindows
+g++ main.cpp -o DueloDeCartas.exe -std=c++23 -O2 -Wall -Wextra -Iraylib/include -Lraylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -static -static-libgcc -static-libstdc++ -mwindows
 ```
 
 O `.exe` gerado roda em outro PC sem instalar nada.
