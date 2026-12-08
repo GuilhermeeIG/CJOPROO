@@ -1,31 +1,9 @@
-#pragma once
+#include "Pixel.h"
 
-#include <raylib.h>
-
-#include <sstream>
-#include <string>
-#include <vector>
-
-// =========================================================
-// Utilitarios de desenho no estilo PIXEL-ART (100% 2D).
-// Nada de imagens externas: as "figuras" sao vetores de
-// strings, onde cada caractere vira um quadradinho colorido.
-// =========================================================
 namespace Pixel {
 
-// Paleta retro
-const Color FUNDO   = {20, 16, 32, 255};
-const Color PAINEL  = {38, 32, 58, 255};
-const Color ESCURO  = {12, 10, 20, 255};
-const Color BORDA   = {236, 232, 214, 255};
-const Color AMARELO = {255, 214, 64, 255};
-const Color CINZA   = {150, 146, 170, 255};
-const Color CAFE    = {150, 90, 50, 255};
-const Color ROXO    = {170, 90, 240, 255};
-const Color AZUL    = {70, 140, 255, 255};
-
 // Converte um caractere da figura em cor ('.' = transparente)
-inline Color corDoPixel(char c) {
+Color corDoPixel(char c) {
     switch (c) {
         case 'K': return BLACK;
         case 'W': return WHITE;
@@ -48,8 +26,8 @@ inline Color corDoPixel(char c) {
 // Desenha uma figura: cada caractere vira um bloco "escala x escala".
 // Se "tinta" for uma cor visivel, todos os pixels saem nessa cor
 // (ex.: branco quando o chefe leva dano).
-inline void desenharFigura(const std::vector<std::string>& figura, int x, int y, int escala,
-                           Color tinta = BLANK) {
+void desenharFigura(const std::vector<std::string>& figura, int x, int y, int escala,
+                    Color tinta) {
     for (size_t linha = 0; linha < figura.size(); linha++) {
         for (size_t col = 0; col < figura[linha].size(); col++) {
             Color cor = corDoPixel(figura[linha][col]);
@@ -61,7 +39,7 @@ inline void desenharFigura(const std::vector<std::string>& figura, int x, int y,
 }
 
 // Painel com cantos "em degrau", tipico de jogos 8/16-bit
-inline void desenharPainel(Rectangle r, Color fundo, Color borda, int px = 4) {
+void desenharPainel(Rectangle r, Color fundo, Color borda, int px) {
     int x = (int)r.x, y = (int)r.y, w = (int)r.width, h = (int)r.height;
     DrawRectangle(x + px, y, w - 2 * px, h, borda);
     DrawRectangle(x, y + px, w, h - 2 * px, borda);
@@ -70,7 +48,7 @@ inline void desenharPainel(Rectangle r, Color fundo, Color borda, int px = 4) {
 }
 
 // Barra de vida em blocos (segmentada)
-inline void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Color cor) {
+void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Color cor) {
     const int segmentos = 25, gap = 2, altura = 14;
     int larguraSeg = (largura - (segmentos - 1) * gap) / segmentos;
     int cheios = (lp * segmentos + lpMax - 1) / lpMax;  // arredonda pra cima
@@ -81,14 +59,14 @@ inline void desenharBarraVida(int x, int y, int largura, int lp, int lpMax, Colo
 
 // A fonte padrao da Raylib e pixelada em 10px: so usamos 10, 20 e 40
 // para ficar nitido. Se nao couber em 20, cai para 10.
-inline int fonteQueCabe(const std::string& texto, int fonte, int larguraMax) {
+int fonteQueCabe(const std::string& texto, int fonte, int larguraMax) {
     while (fonte > 10 && MeasureText(texto.c_str(), fonte) > larguraMax) fonte /= 2;
     return fonte;
 }
 
 // Texto com quebra de linha automatica. Retorna quantas linhas usou.
-inline int desenharTextoQuebrado(const std::string& texto, int x, int y, int larguraMax,
-                                 int tamanhoFonte, Color cor, int espacoLinha) {
+int desenharTextoQuebrado(const std::string& texto, int x, int y, int larguraMax,
+                          int tamanhoFonte, Color cor, int espacoLinha) {
     std::istringstream palavras(texto);
     std::string palavra, linha;
     int linhas = 0;
@@ -111,7 +89,7 @@ inline int desenharTextoQuebrado(const std::string& texto, int x, int y, int lar
 }
 
 // Xicara de cafe 8x8 (icone da energia)
-inline const std::vector<std::string>& figuraCafe() {
+const std::vector<std::string>& figuraCafe() {
     static const std::vector<std::string> xicara = {
         ".W..W...",
         "..W..W..",

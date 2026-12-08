@@ -4,20 +4,21 @@ project(DueloDeCartas LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Os .hpp aparecem na arvore do projeto no Qt Creator
+# Cada classe tem o seu .h (declaracao) e o seu .cpp (implementacao)
 add_executable(DueloDeCartas
     main.cpp
-    Jogador.hpp
-    Carta.hpp
-    Professores.hpp
-    Pixel.hpp
-    Baralho.hpp
-    Cartas.hpp
-    Inimigos.hpp
-    Reliquias.hpp
-    Efeitos.hpp
-    Sons.hpp
-    RaioX.hpp
+    Jogo.h          Jogo.cpp
+    Jogador.h       Jogador.cpp
+    Carta.h         Carta.cpp
+    Professores.h   Professores.cpp
+    Cartas.h        Cartas.cpp
+    Inimigos.h      Inimigos.cpp
+    Reliquias.h     Reliquias.cpp
+    Baralho.h       Baralho.cpp
+    Efeitos.h       Efeitos.cpp
+    Sons.h          Sons.cpp
+    Pixel.h         Pixel.cpp
+    RaioX.h         RaioX.cpp
 )
 
 target_compile_options(DueloDeCartas PRIVATE -Wall -Wextra)

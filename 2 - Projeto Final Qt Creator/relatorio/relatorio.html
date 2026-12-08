@@ -273,7 +273,7 @@
 
 <div class="figura">
   <p class="legenda">Figura 1 – Projeto aberto no Qt Creator</p>
-  <img src="../capturas/10-qt-creator.png" alt="Qt Creator com o projeto DueloDeCartas aberto, mostrando a árvore de arquivos e o código do arquivo Cartas.hpp">
+  <img src="../capturas/10-qt-creator.png" alt="Qt Creator com o projeto DueloDeCartas aberto, mostrando a árvore de arquivos .h e .cpp e o código do arquivo Cartas.cpp">
   <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
 </div>
 
@@ -289,24 +289,25 @@
 
 <h3>2.3.2 Organização do código</h3>
 
-<p>O código-fonte tem cerca de 2.900 linhas, todas comentadas em português, distribuídas em doze arquivos com responsabilidades separadas, conforme o Quadro 2.</p>
+<p>O código-fonte tem cerca de 3.400 linhas, todas comentadas em português, organizadas em doze módulos com responsabilidades separadas, conforme o Quadro 2. Cada módulo tem um arquivo de cabeçalho (<code>.h</code>), com a declaração das classes, isto é, seus atributos e a assinatura dos métodos, e um arquivo de implementação (<code>.cpp</code>), com o código de cada método escrito na forma <code>Classe::metodo()</code>. Os demais arquivos incluem apenas o cabeçalho, e o <code>main.cpp</code> contém somente a função principal.</p>
 
 <div class="figura">
   <p class="legenda">Quadro 2 – Organização dos arquivos do projeto</p>
   <table class="quadro">
-    <tr><th style="width: 24%;">Arquivo</th><th>Responsabilidade</th></tr>
-    <tr><td><code>Jogador.hpp</code></td><td>Classe <code>Jogador</code>: vida, escudo, café e efeitos (atordoamento, preguiça, BIOS corrompida), todos privados.</td></tr>
-    <tr><td><code>Carta.hpp</code></td><td>Classe abstrata <code>Carta</code>, com os métodos virtuais puros e o desenho comum a todas as cartas.</td></tr>
-    <tr><td><code>Professores.hpp</code></td><td>Classes intermediárias dos quatro professores (Manzano, Avelino, Josivan e Paulo).</td></tr>
-    <tr><td><code>Cartas.hpp</code></td><td>As dezessete cartas concretas e a função que monta o baralho inicial.</td></tr>
-    <tr><td><code>Inimigos.hpp</code></td><td>Classe abstrata <code>Inimigo</code> e os quatro chefes.</td></tr>
-    <tr><td><code>Reliquias.hpp</code></td><td>Classe abstrata <code>Reliquia</code> e as quatro relíquias.</td></tr>
-    <tr><td><code>Baralho.hpp</code></td><td>Pilhas de compra, mão e descarte, com ponteiros inteligentes.</td></tr>
-    <tr><td><code>Pixel.hpp</code></td><td>Paleta de cores e funções de desenho em <i>pixel-art</i>.</td></tr>
-    <tr><td><code>Efeitos.hpp</code></td><td>Partículas, números que sobem, carta voando e tremor de tela.</td></tr>
-    <tr><td><code>Sons.hpp</code></td><td>Sons de 8 bits sintetizados no próprio código.</td></tr>
-    <tr><td><code>RaioX.hpp</code></td><td>Descoberta do nome da classe real de um objeto em tempo de execução.</td></tr>
-    <tr><td><code>main.cpp</code></td><td>Classe <code>Jogo</code>, com as telas, o controle de turnos e o laço principal.</td></tr>
+    <tr><th style="width: 30%;">Arquivo</th><th>Responsabilidade</th></tr>
+    <tr><td><code>Jogador.h</code> e <code>.cpp</code></td><td>Classe <code>Jogador</code>: vida, escudo, café e efeitos (atordoamento, preguiça, BIOS corrompida), todos privados.</td></tr>
+    <tr><td><code>Carta.h</code> e <code>.cpp</code></td><td>Classe abstrata <code>Carta</code>, com os métodos virtuais puros e o desenho comum a todas as cartas.</td></tr>
+    <tr><td><code>Professores.h</code> e <code>.cpp</code></td><td>Classes intermediárias dos quatro professores (Manzano, Avelino, Josivan e Paulo).</td></tr>
+    <tr><td><code>Cartas.h</code> e <code>.cpp</code></td><td>As dezessete cartas concretas e a função que monta o baralho inicial.</td></tr>
+    <tr><td><code>Inimigos.h</code> e <code>.cpp</code></td><td>Classe abstrata <code>Inimigo</code> e os quatro chefes.</td></tr>
+    <tr><td><code>Reliquias.h</code> e <code>.cpp</code></td><td>Classe abstrata <code>Reliquia</code> e as quatro relíquias.</td></tr>
+    <tr><td><code>Baralho.h</code> e <code>.cpp</code></td><td>Pilhas de compra, mão e descarte, com ponteiros inteligentes.</td></tr>
+    <tr><td><code>Pixel.h</code> e <code>.cpp</code></td><td>Paleta de cores e funções de desenho em <i>pixel-art</i>.</td></tr>
+    <tr><td><code>Efeitos.h</code> e <code>.cpp</code></td><td>Partículas, números que sobem, carta voando e tremor de tela.</td></tr>
+    <tr><td><code>Sons.h</code> e <code>.cpp</code></td><td>Sons de 8 bits sintetizados no próprio código.</td></tr>
+    <tr><td><code>RaioX.h</code> e <code>.cpp</code></td><td>Descoberta do nome da classe real de um objeto em tempo de execução.</td></tr>
+    <tr><td><code>Jogo.h</code> e <code>.cpp</code></td><td>Classe <code>Jogo</code>, com as telas e o controle de turnos.</td></tr>
+    <tr><td><code>main.cpp</code></td><td>Função <code>main()</code>: abre a janela e executa o laço principal.</td></tr>
   </table>
   <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
 </div>
@@ -409,19 +410,21 @@
 
 <div class="figura">
   <p class="legenda">Código 1 – Chamada polimórfica e uma das implementações do efeito</p>
-<pre class="codigo">// main.cpp: o jogador clicou em uma carta da mão
+<pre class="codigo">// Jogo.cpp: o jogador clicou em uma carta da mão
 Carta&amp; carta = *baralho.getMao()[indice];
 mensagem = carta.aplicarEfeito(aluno, *chefe);   // escolhido ao executar
 
-// Cartas.hpp: a versão da carta "Fúria do 1%"
+// Cartas.h: a declaração da carta "Fúria do 1%"
 class FuriaDo1Porcento : public ProfManzano {
 public:
-    std::string aplicarEfeito(Jogador&amp; aluno, Jogador&amp; inimigo) override {
-        int dano = -inimigo.alterarLP(-400);
-        return TextFormat("Manzano usou FURIA DO 1%%! %d de dano no chefe!",
-                          dano);
-    }
-};</pre>
+    std::string aplicarEfeito(Jogador&amp; aluno, Jogador&amp; inimigo) override;
+};
+
+// Cartas.cpp: a implementação do efeito
+std::string FuriaDo1Porcento::aplicarEfeito(Jogador&amp; aluno, Jogador&amp; inimigo) {
+    int dano = -inimigo.alterarLP(-400);
+    return TextFormat("Manzano usou FURIA DO 1%%! %d de dano no chefe!", dano);
+}</pre>
   <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
 </div>
 
@@ -429,7 +432,8 @@ public:
 
 <div class="figura">
   <p class="legenda">Código 2 – Encapsulamento da vida na classe Jogador</p>
-<pre class="codigo">class Jogador {
+<pre class="codigo">// Jogador.h: os atributos são privados
+class Jogador {
 private:
     std::string nome;
     int lp;          // pontos de vida atuais
@@ -437,13 +441,15 @@ private:
     int escudo = 0;
     // ... demais efeitos, todos privados
 public:
-    // Única porta de entrada para mudar a vida
-    int alterarLP(int valor) {
-        int anterior = lp;
-        lp = std::clamp(lp + valor, 0, lpMaximo);
-        return lp - anterior;
-    }
-};</pre>
+    int alterarLP(int valor);   // única porta de entrada para mudar a vida
+};
+
+// Jogador.cpp: a implementação do método
+int Jogador::alterarLP(int valor) {
+    int anterior = lp;
+    lp = std::clamp(lp + valor, 0, lpMaximo);
+    return lp - anterior;
+}</pre>
   <p class="fonte">Fonte: Elaborado pelo autor (2026).</p>
 </div>
 

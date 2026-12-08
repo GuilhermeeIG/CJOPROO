@@ -1,8 +1,6 @@
-#pragma once
+#include "RaioX.h"
 
 #include <cstdlib>
-#include <string>
-#include <typeinfo>
 
 #if defined(__GNUG__)
 #include <cxxabi.h>
@@ -16,7 +14,7 @@
 // O GCC devolve o nome "embaralhado" (ex.: 16FuriaDo1Porcento),
 // entao usamos __cxa_demangle para deixar legivel.
 // =========================================================
-inline std::string nomeDaClasse(const std::type_info& tipo) {
+std::string nomeDaClasse(const std::type_info& tipo) {
 #if defined(__GNUG__)
     int status = 0;
     char* legivel = abi::__cxa_demangle(tipo.name(), nullptr, nullptr, &status);

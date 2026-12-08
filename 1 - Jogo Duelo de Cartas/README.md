@@ -19,19 +19,25 @@ Jogo de cartas por turnos em **C++23 + Raylib 5.5**, visual **2D em pixel-art** 
 
 ## Os arquivos
 
+Cada parte do jogo tem dois arquivos: o **`.h`** (cabeçalho) com a declaração da classe
+— atributos e a lista de métodos — e o **`.cpp`** com a implementação de cada método
+(`int Jogador::alterarLP(int valor) { ... }`). Quem usa a classe só faz `#include` do `.h`.
+
 | Arquivo | Pilar | O que tem |
 |---|---|---|
-| `Jogador.hpp` | **Encapsulamento** | Vida, escudo, café e efeitos são `private`. Só mudam por métodos (`alterarLP`, `receberAtaque`, `atordoar`...) |
-| `Carta.hpp` | **Abstração** | Classe abstrata `Carta`: métodos virtuais puros `aplicarEfeito()` e `getIcone()` |
-| `Professores.hpp` | **Herança** | `ProfManzano`, `ProfAvelino`, `ProfJosivan`, `ProfPaulo` herdam de `Carta` |
-| `Cartas.hpp` | **Polimorfismo** | 12 cartas comuns + 4 lendárias + `Aviso`, cada uma com o seu `override` |
-| `Inimigos.hpp` | **Herança + Polimorfismo** | `Inimigo : Jogador` e os 4 chefes, cada um com seu `planejar()` e `executarAcao()` |
-| `Reliquias.hpp` | **Polimorfismo** | Itens passivos com métodos virtuais (`aoIniciarLuta`, `aoIniciarTurno`) |
-| `Baralho.hpp` | Encapsulamento | Compra → mão → descarte, com `unique_ptr` e `std::move` |
-| `Efeitos.hpp` | (visual) | Partículas, números que sobem, carta voando, tremor de tela |
-| `Sons.hpp` | (som) | Sons 8-bit gerados no próprio código |
-| `RaioX.hpp` | (apresentação) | Descobre a classe real de um objeto enquanto o jogo roda |
-| `main.cpp` | Coleção polimórfica | Classe `Jogo` com as telas e o laço principal |
+| `Jogador.h` / `.cpp` | **Encapsulamento** | Vida, escudo, café e efeitos são `private`. Só mudam por métodos (`alterarLP`, `receberAtaque`, `atordoar`...) |
+| `Carta.h` / `.cpp` | **Abstração** | Classe abstrata `Carta`: métodos virtuais puros `aplicarEfeito()` e `getIcone()` |
+| `Professores.h` / `.cpp` | **Herança** | `ProfManzano`, `ProfAvelino`, `ProfJosivan`, `ProfPaulo` herdam de `Carta` |
+| `Cartas.h` / `.cpp` | **Polimorfismo** | 12 cartas comuns + 4 lendárias + `Aviso`, cada uma com o seu `override` |
+| `Inimigos.h` / `.cpp` | **Herança + Polimorfismo** | `Inimigo : Jogador` e os 4 chefes, cada um com seu `planejar()` e `executarAcao()` |
+| `Reliquias.h` / `.cpp` | **Polimorfismo** | Itens passivos com métodos virtuais (`aoIniciarLuta`, `aoIniciarTurno`) |
+| `Baralho.h` / `.cpp` | Encapsulamento | Compra → mão → descarte, com `unique_ptr` e `std::move` |
+| `Efeitos.h` / `.cpp` | (visual) | Partículas, números que sobem, carta voando, tremor de tela |
+| `Sons.h` / `.cpp` | (som) | Sons 8-bit gerados no próprio código |
+| `RaioX.h` / `.cpp` | (apresentação) | Descobre a classe real de um objeto enquanto o jogo roda |
+| `Jogo.h` / `.cpp` | Coleção polimórfica | Classe `Jogo` com as telas e as regras do turno |
+| `Pixel.h` / `.cpp` | (visual) | Cores e funções de desenho em pixel-art |
+| `main.cpp` | — | Função `main()`: abre a janela e roda o laço principal |
 
 Hierarquias:
 - `Carta` → `ProfManzano` → `FuriaDo1Porcento`
@@ -81,7 +87,7 @@ apenas para facilitar a compilação.
 ## Compilar na mão (g++ / MinGW)
 
 ```bat
-g++ main.cpp -o DueloDeCartas.exe -std=c++23 -O2 -Wall -Wextra -Iraylib/include -Lraylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -static -static-libgcc -static-libstdc++ -mwindows
+g++ *.cpp -o DueloDeCartas.exe -std=c++23 -O2 -Wall -Wextra -Iraylib/include -Lraylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -static -static-libgcc -static-libstdc++ -mwindows
 ```
 
 O `.exe` gerado roda em outro PC sem instalar nada.

@@ -26,8 +26,8 @@ if not exist "raylib\include\raylib.h" (
     goto :fim_erro
 )
 
-echo Compilando...
-g++ main.cpp -o DueloDeCartas.exe -std=c++23 -O2 -Wall -Wextra ^
+echo Compilando todos os .cpp...
+g++ *.cpp -o DueloDeCartas.exe -std=c++23 -O2 -Wall -Wextra ^
     -Iraylib\include -Lraylib\lib ^
     -lraylib -lopengl32 -lgdi32 -lwinmm ^
     -static -static-libgcc -static-libstdc++ -mwindows
